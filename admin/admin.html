@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración | AURA DECO</title>
+  
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body class="pagina pagina--admin">
+
+  <!-- Barra superior oscura -->
+  <header class="barra-admin">
+    <div class="barra-admin__contenedor">
+      <div class="barra-admin__izquierda">
+        <a href="index.html" class="barra-admin__marca">
+          <span class="barra-admin__isotipo" aria-hidden="true"></span>
+          <span class="barra-admin__nombre">AURA DECO</span>
+        </a>
+        <span class="barra-admin__etiqueta">ADMINISTRACIÓN</span>
+      </div>
+
+      <div class="barra-admin__derecha">
+        <span class="barra-admin__usuario" id="usuario-conectado">admin@auradeco.com</span>
+        <a href="../index.html" class="barra-admin__enlace-tienda" target="_blank" rel="noopener noreferrer">↗ Ir a la tienda online</a>
+        <button type="button" class="barra-admin__boton-salir" id="boton-cerrar-sesion">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-principal">
+    <div class="admin-principal__contenedor">
+
+      <!-- SECCIÓN 1: GESTIÓN DE CATÁLOGO -->
+      <section class="bloque-admin" aria-labelledby="titulo-gestion-catalogo">
+        <header class="bloque-admin__cabecera">
+          <div class="bloque-admin__titulos">
+            <h1 id="titulo-gestion-catalogo" class="bloque-admin__titulo">Gestión de Catálogo</h1>
+            <p class="bloque-admin__subtitulo">Creá o editá productos, descripciones, precios, etiquetas, stock y fotos.</p>
+          </div>
+
+          <div class="bloque-admin__acciones">
+            <label for="buscador-catalogo-admin" class="buscador__etiqueta">Buscar por título o SKU</label>
+            <input
+              type="search"
+              id="buscador-catalogo-admin"
+              class="bloque-admin__buscador"
+              placeholder="Buscar por título, SKU o categoría..."
+            >
+            <button type="button" class="boton-admin boton-admin--primario" id="boton-nuevo-producto">
+              + Nuevo Producto
+            </button>
+          </div>
+        </header>
+
+        <div class="tabla-caja">
+          <table class="tabla-catalogo" aria-label="Tabla de productos del catálogo">
+            <thead>
+              <tr>
+                <th class="tabla-catalogo__th">Foto</th>
+                <th class="tabla-catalogo__th">Título</th>
+                <th class="tabla-catalogo__th">SKU</th>
+                <th class="tabla-catalogo__th">Categoría</th>
+                <th class="tabla-catalogo__th">Precio</th>
+                <th class="tabla-catalogo__th">Etiqueta / Stock</th>
+                <th class="tabla-catalogo__th">Estado</th>
+                <th class="tabla-catalogo__th tabla-catalogo__th--derecha">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-productos-admin" data-origen="panel-admin"></tbody>
+          </table>
+          <p class="tabla-caja__vacio" id="mensaje-sin-productos">Aún no hay productos cargados en el catálogo.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: SUSCRIPTORES DEL NEWSLETTER -->
+      <section class="bloque-admin" aria-labelledby="titulo-suscriptores-admin">
+        <header class="bloque-admin__cabecera">
+          <div class="bloque-admin__titulos">
+            <h2 id="titulo-suscriptores-admin" class="bloque-admin__titulo">Suscriptores del Newsletter</h2>
+            <p class="bloque-admin__subtitulo">Clientes que se sumaron al Círculo Botánico desde la tienda online.</p>
+          </div>
+
+          <div class="bloque-admin__acciones bloque-admin__acciones--envolve">
+            <button type="button" class="boton-admin boton-admin--neutro" id="boton-copiar-suscriptores">
+              Copiar todos
+            </button>
+            <button type="button" class="boton-admin boton-admin--neutro" id="boton-exportar-csv">
+              Descargar Excel (CSV)
+            </button>
+            <button type="button" class="boton-admin boton-admin--dorado" id="boton-gmail-cco">
+              Redactar en Gmail (CCO)
+            </button>
+          </div>
+        </header>
+
+        <div class="tabla-caja">
+          <table class="tabla-catalogo" aria-label="Tabla de suscriptores del newsletter">
+            <thead>
+              <tr>
+                <th class="tabla-catalogo__th tabla-catalogo__th--num">#</th>
+                <th class="tabla-catalogo__th">Correo Electrónico</th>
+                <th class="tabla-catalogo__th">Fecha de Registro</th>
+                <th class="tabla-catalogo__th tabla-catalogo__th--derecha">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-suscriptores-admin" data-origen="panel-admin"></tbody>
+          </table>
+          <p class="tabla-caja__vacio" id="mensaje-sin-suscriptores">Todavía no hay suscriptores registrados.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL CREAR / EDITAR PRODUCTO (Estilo 2 columnas como tu referencia) -->
+  <div class="modal-fondo" id="modal-fondo-producto" hidden></div>
+
+  <section
+    class="modal-producto"
+    id="modal-producto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-producto"
+    hidden
+  >
+    <header class="modal-producto__cabecera">
+      <div>
+        <p class="eyebrow">Catálogo AURA DECO</p>
+        <h2 id="titulo-modal-producto" class="modal-producto__titulo">Nuevo producto</h2>
+      </div>
+      <button type="button" class="modal-producto__cerrar" id="boton-cerrar-modal" aria-label="Cerrar ventana">×</button>
+    </header>
+
+    <form class="modal-producto__formulario" id="formulario-producto" action="#" method="post" enctype="multipart/form-data">
+      <input type="hidden" id="campo-producto-id" name="id" value="">
+
+      <div class="modal-producto__cuerpo">
+        <!-- Columna izquierda -->
+        <div class="modal-producto__columna-principal">
+          <div class="campo-grupo">
+            <label for="campo-nombre" class="campo-grupo__etiqueta">
+              Nombre <span class="campo-grupo__obligatorio">*</span>
+            </label>
+            <input
+              type="text"
+              id="campo-nombre"
+              name="nombre"
+              class="campo-formulario"
+              placeholder="Ej: Vaso Tennessee"
+              required
+            >
+          </div>
+
+          <div class="campo-grupo">
+            <label for="campo-descripcion" class="campo-grupo__etiqueta">
+              Presentación o descripción <span class="campo-grupo__obligatorio">*</span>
+            </label>
+            <textarea
+              id="campo-descripcion"
+              name="descripcion"
+              class="campo-formulario campo-formulario--area"
+              rows="3"
+              placeholder="Ej: Envase de vidrio · Precio por unidad"
+              required
+            ></textarea>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="campo-precio" class="campo-grupo__etiqueta">
+              Precio en ARS <span class="campo-grupo__obligatorio">*</span>
+            </label>
+            <input
+              type="number"
+              id="campo-precio"
+              name="precio"
+              class="campo-formulario"
+              min="0"
+              step="1"
+              placeholder="1500"
+              required
+            >
+          </div>
+
+          <div class="campo-grupo">
+            <label for="campo-imagen" class="campo-grupo__etiqueta">
+              Imagen <span class="campo-grupo__obligatorio">*</span>
+            </label>
+
+            <!-- Caja de archivo con vista previa -->
+            <div class="selector-archivo" id="selector-archivo-producto">
+              <input
+                type="file"
+                id="campo-imagen"
+                name="imagen"
+                class="selector-archivo__input"
+                accept="image/jpeg,image/png,image/webp"
+              >
+
+              <div class="selector-archivo__vacio" id="archivo-estado-vacio">
+                <span class="selector-archivo__texto">Seleccioná o arrastrá una imagen (JPG, PNG o WEBP)</span>
+              </div>
+
+              <div class="selector-archivo__preview" id="archivo-estado-cargado" hidden>
+                <img src="" alt="Vista previa del producto" class="selector-archivo__miniatura" id="imagen-preview-producto">
+                <div class="selector-archivo__datos">
+                  <strong class="selector-archivo__nombre" id="nombre-archivo-producto">imagen.jpg</strong>
+                  <span class="selector-archivo__meta" id="meta-archivo-producto">1024x1024</span>
+                </div>
+                <div class="selector-archivo__botones">
+                  <button type="button" class="selector-archivo__btn" id="boton-cambiar-imagen" aria-label="Cambiar imagen">✎</button>
+                  <button type="button" class="selector-archivo__btn" id="boton-quitar-imagen" aria-label="Quitar imagen">×</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="campo-etiqueta" class="campo-grupo__etiqueta">Etiqueta</label>
+            <input
+              type="text"
+              id="campo-etiqueta"
+              name="etiqueta"
+              class="campo-formulario"
+              placeholder="Nuevo ingreso"
+            >
+            <p class="campo-grupo__ayuda">Ejemplo: Nuevo ingreso, Más vendida o Edición limitada.</p>
+          </div>
+        </div>
+
+        <!-- Columna derecha -->
+        <aside class="modal-producto__columna-lateral">
+          <div class="campo-grupo">
+            <label for="campo-sku" class="campo-grupo__etiqueta">
+              SKU <span class="campo-grupo__obligatorio">*</span>
+            </label>
+            <input
+              type="text"
+              id="campo-sku"
+              name="sku"
+              class="campo-formulario"
+              placeholder="AD-021"
+              required
+            >
+            <p class="campo-grupo__ayuda">Identificador interno único del producto.</p>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="campo-categoria" class="campo-grupo__etiqueta">
+              Categoría <span class="campo-grupo__obligatorio">*</span>
+            </label>
+            <select id="campo-categoria" name="categoria_slug" class="campo-formulario" required>
+              <option value="velas">Velas</option>
+              <option value="aromas">Aromas</option>
+              <option value="materiales">Materiales</option>
+              <option value="insumos-velas">Insumos para velas</option>
+              <option value="vidrio-envases">Vidrio - Envases</option>
+              <option value="plastico-pet">Plástico - Envases PET</option>
+              <option value="jabones">Jabones</option>
+              <option value="sahumerios">Sahumerios</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="campo-calificacion" class="campo-grupo__etiqueta">Calificación</label>
+            <input
+              type="number"
+              id="campo-calificacion"
+              name="calificacion"
+              class="campo-formulario"
+              min="1"
+              max="5"
+              step="0.1"
+              placeholder="4.9"
+            >
+            <p class="campo-grupo__ayuda">Opcional. Se muestra junto al producto cuando está completa.</p>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="casilla-admin">
+              <input type="checkbox" id="campo-disponible" name="activo" value="1" checked>
+              <span class="casilla-admin__texto">Disponible para comprar</span>
+            </label>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="campo-stock" class="campo-grupo__etiqueta">Cantidad en stock</label>
+            <input
+              type="number"
+              id="campo-stock"
+              name="stock"
+              class="campo-formulario"
+              min="0"
+              step="1"
+              placeholder="Sin límite"
+            >
+            <p class="campo-grupo__ayuda">Opcional. Usalo cuando quieras llevar control de unidades.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="modal-producto__pie">
+        <button type="button" class="boton-admin boton-admin--neutro" id="boton-cancelar-modal">Cancelar</button>
+        <button type="submit" class="boton-admin boton-admin--primario" id="boton-guardar-modal">Guardar producto</button>
+      </footer>
+    </form>
+  </section>
+
+</body>
+</html>

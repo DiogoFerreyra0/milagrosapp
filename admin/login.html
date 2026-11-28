@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Administración | AURA DECO</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body class="pagina pagina--acceso">
+
+  <main class="acceso">
+    <section class="acceso__tarjeta" aria-labelledby="acceso-titulo">
+      <header class="acceso__cabecera">
+        <div class="acceso__marca">
+          <span class="marca__isotipo" aria-hidden="true"></span>
+          <h1 id="acceso-titulo" class="acceso__titulo">AURA DECO</h1>
+        </div>
+        <p class="acceso__subtitulo">PANEL DE GESTIÓN DE PRODUCTOS</p>
+      </header>
+
+      <div class="acceso__alerta" id="mensaje-acceso" role="status" hidden></div>
+
+      <form class="acceso__formulario" id="formulario-login" action="#" method="post">
+        <div class="campo-grupo">
+          <label for="login-email" class="campo-grupo__etiqueta">Correo electrónico</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            class="campo-formulario"
+            placeholder="admin@auradeco.com"
+            required
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="campo-grupo">
+          <label for="login-clave" class="campo-grupo__etiqueta">Contraseña</label>
+          <input
+            type="password"
+            id="login-clave"
+            name="clave"
+            class="campo-formulario"
+            placeholder="••••••"
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" class="acceso__boton" id="boton-login">Ingresar al panel</button>
+      </form>
+
+      <footer class="acceso__pie">
+        <a href="../index.html" class="acceso__volver">← Volver a la tienda online</a>
+      </footer>
+    </section>
+  </main>
+
+</body>
+</html>

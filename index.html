@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURA DECO — Velas y objetos para el hogar elaborados a mano. Aromas que hacen de tu casa un refugio.">
+  <title>AURA DECO | Velas y objetos artesanales</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="pagina">
+
+  <!-- Barra de anuncio superior -->
+  <div class="barra-anuncio" role="region" aria-label="Promoción de envío">
+    <p class="barra-anuncio__texto">Envío gratis en compras superiores a $100.000</p>
+  </div>
+
+  <!-- Cabecera -->
+  <!-- Cabecera -->
+  <header class="cabecera">
+    <div class="cabecera__contenedor">
+      <button class="cabecera__boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion-principal">
+        <span class="cabecera__lineas-menu" aria-hidden="true"></span>
+      </button>
+
+      <a href="#inicio" class="marca">
+        <span class="marca__isotipo" aria-hidden="true"></span>
+        <span class="marca__textos">
+          <span class="marca__nombre">AURA DECO</span>
+          <span class="marca__subtitulo">Velas &amp; deco</span>
+        </span>
+      </a>
+
+      <nav class="navegacion" id="navegacion-principal" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li class="navegacion__item"><a href="#catalogo" class="navegacion__enlace">Tienda</a></li>
+          <li class="navegacion__item"><a href="#rituales" class="navegacion__enlace">Velas</a></li>
+          <li class="navegacion__item"><a href="#rituales" class="navegacion__enlace">Aromas</a></li>
+          <li class="navegacion__item"><a href="#nuestra-esencia" class="navegacion__enlace">Nuestra esencia</a></li>
+        </ul>
+      </nav>
+
+      <div class="cabecera__utilidades">
+        <button class="cabecera__icono-btn" type="button" id="boton-abrir-buscador" aria-label="Buscar" aria-expanded="false" aria-controls="barra-busqueda">
+          <span class="icono icono--buscar" aria-hidden="true"></span>
+        </button>
+        <button class="cabecera__icono-btn cabecera__boton-bolsa" type="button" id="boton-abrir-bolsa" aria-label="Bolsa con 0 productos" aria-expanded="false" aria-controls="cajon-bolsa">
+          <span class="icono icono--bolsa" aria-hidden="true"></span>
+          <span class="cabecera__contador-bolsa" id="contador-bolsa">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de búsqueda desplegable -->
+    <div class="buscador-desplegable" id="barra-busqueda" role="region" aria-label="Buscador de productos" hidden>
+      <div class="buscador-desplegable__contenedor">
+        <form class="buscador" role="search" id="formulario-busqueda">
+          <span class="buscador__lupa" aria-hidden="true"></span>
+          <label for="input-busqueda" class="buscador__etiqueta">Buscá por aroma, ingrediente o producto</label>
+          <input
+            type="search"
+            id="input-busqueda"
+            name="busqueda"
+            class="buscador__campo"
+            placeholder="Buscá por aroma, ingrediente o producto..."
+            autocomplete="off"
+          >
+          <button type="button" class="buscador__limpiar" id="boton-limpiar-busqueda" aria-label="Limpiar búsqueda" hidden>×</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fondo oscuro para el cajón lateral -->
+  <div class="fondo-oscuro" id="fondo-bolsa" hidden></div>
+
+  <!-- Cajón lateral: Tu bolsa -->
+  <aside class="bolsa" id="cajon-bolsa" role="dialog" aria-modal="true" aria-labelledby="titulo-bolsa" hidden>
+    <div class="bolsa__cabecera">
+      <div class="bolsa__titulos">
+        <h2 id="titulo-bolsa" class="bolsa__titulo">Tu bolsa</h2>
+        <p class="bolsa__cantidad" id="texto-cantidad-bolsa">0 productos</p>
+      </div>
+      <button class="bolsa__cerrar" type="button" id="boton-cerrar-bolsa" aria-label="Cerrar bolsa">×</button>
+    </div>
+
+    <div class="bolsa__envio">
+      <div class="bolsa__barra-envio" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra-progreso-envio">
+        <span class="bolsa__barra-relleno" id="relleno-progreso-envio"></span>
+      </div>
+      <p class="bolsa__mensaje-envio" id="mensaje-envio-gratis">Te faltan $ 100.000 para tener envío gratis</p>
+    </div>
+
+    <div class="bolsa__cuerpo">
+      <!-- Estado vacío -->
+      <div class="bolsa__vacia" id="bolsa-vacia">
+        <span class="bolsa__icono-vacia" aria-hidden="true"></span>
+        <p class="bolsa__mensaje-vacia">Tu bolsa está esperando</p>
+        <a href="#catalogo" class="bolsa__boton-descubrir" id="boton-descubrir-aromas">DESCUBRIR AROMAS</a>
+      </div>
+
+      <!-- Contenedor vacío para ítems inyectados por JS -->
+      <ul class="bolsa__lista" id="contenedor-items-bolsa" data-origen="panel-admin" hidden></ul>
+    </div>
+
+    <footer class="bolsa__pie" id="pie-bolsa" hidden>
+      <div class="bolsa__subtotal-fila">
+        <span class="bolsa__subtotal-etiqueta">Subtotal</span>
+        <strong class="bolsa__subtotal-monto" id="subtotal-bolsa">$ 0</strong>
+      </div>
+      <button type="button" class="bolsa__boton-finalizar" id="boton-finalizar-pedido">Finalizar compra</button>
+    </footer>
+  </aside>
+
+  <main class="principal" id="inicio">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero__contenedor">
+        <div class="hero__contenido">
+          <p class="eyebrow">Artesanía que se respira</p>
+          <h1 id="hero-titulo" class="hero__titulo">Aromas que hacen de tu casa un refugio.</h1>
+          <p class="hero__descripcion">
+            Velas y objetos para el hogar elaborados a mano con intención, pausas y materias primas seleccionadas.
+          </p>
+          <div class="hero__acciones">
+            <a href="#catalogo" class="boton boton--primario">
+              <span>Explorar la colección</span>
+              <span class="boton__flecha" aria-hidden="true">↗</span>
+            </a>
+            <a href="#nuestra-esencia" class="enlace-subrayado">Conocé nuestro proceso</a>
+          </div>
+          <ul class="hero__sellos">
+            <li class="hero__sello">100% cera vegetal</li>
+            <li class="hero__sello">Sin tóxicos</li>
+            <li class="hero__sello">Hecho en Argentina</li>
+          </ul>
+        </div>
+
+        <div class="hero__media">
+          <div class="hero__marco">
+            <img src="img/hero-vela.jpg" alt="Vela artesanal encendida en un ambiente cálido" class="hero__imagen">
+            <span class="hero__insignia">Vertido a mano</span>
+            <div class="hero__tarjeta-destacada">
+              <div class="hero__tarjeta-textos">
+                <p class="hero__tarjeta-eyebrow">Aroma de temporada</p>
+                <p class="hero__tarjeta-titulo">Lume · Higo &amp; Cedro</p>
+              </div>
+              <button class="hero__boton-mas" type="button" aria-label="Agregar Lume al carrito">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja de beneficios -->
+    <section class="beneficios" aria-label="Beneficios">
+      <div class="beneficios__contenedor">
+        <ul class="beneficios__lista">
+          <li class="beneficios__item">
+            <span class="beneficios__icono" aria-hidden="true"></span>
+            <div class="beneficios__texto">
+              <strong class="beneficios__titulo">Envío gratis</strong>
+              <span class="beneficios__detalle">A partir de $ 100.000</span>
+            </div>
+          </li>
+          <li class="beneficios__item">
+            <span class="beneficios__icono" aria-hidden="true"></span>
+            <div class="beneficios__texto">
+              <strong class="beneficios__titulo">Pequeños lotes</strong>
+              <span class="beneficios__detalle">Frescura garantizada</span>
+            </div>
+          </li>
+          <li class="beneficios__item">
+            <span class="beneficios__icono" aria-hidden="true"></span>
+            <div class="beneficios__texto">
+              <strong class="beneficios__titulo">Origen vegetal</strong>
+              <span class="beneficios__detalle">Ingredientes conscientes</span>
+            </div>
+          </li>
+          <li class="beneficios__item">
+            <span class="beneficios__icono" aria-hidden="true"></span>
+            <div class="beneficios__texto">
+              <strong class="beneficios__titulo">Pago seguro</strong>
+              <span class="beneficios__detalle">Compra con confianza</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Compra por ritual (vacío para cargar desde panel administrativo) -->
+    <section class="rituales" id="rituales" aria-labelledby="rituales-titulo">
+      <div class="rituales__contenedor">
+        <header class="rituales__cabecera">
+          <div class="rituales__titulos">
+            <p class="eyebrow">Encuentra tu momento</p>
+            <h2 id="rituales-titulo" class="rituales__titulo">Compra por ritual</h2>
+          </div>
+          <p class="rituales__bajada">
+            Cada aroma nace para acompañar una pausa distinta. Elegí cómo querés sentir tu espacio.
+          </p>
+        </header>
+
+        <div class="rituales__grilla" id="contenedor-rituales" data-origen="panel-admin"></div>
+      </div>
+    </section>
+
+    <!-- Catálogo (vacío para cargar desde panel administrativo) -->
+    <section class="catalogo" id="catalogo" aria-labelledby="catalogo-titulo">
+      <div class="catalogo__contenedor">
+        <header class="catalogo__cabecera">
+          <p class="eyebrow">Catálogo AURA DECO</p>
+          <h2 id="catalogo-titulo" class="catalogo__titulo">Todo para crear y habitar despacio</h2>
+          <p class="catalogo__bajada">Velas, aromas e insumos seleccionados para tus creaciones artesanales.</p>
+        </header>
+
+        <div class="filtros" role="tablist" aria-label="Categorías del catálogo">
+          <button class="filtros__boton filtros__boton--activo" type="button" role="tab" aria-selected="true" data-categoria="todos">Todos</button>
+          <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="velas">Velas</button>
+          <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="aromas">Aromas</button>
+          <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="materiales">Materiales</button>
+          <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="insumos-velas">Insumos para velas</button>
+          <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="vidrio-envases">Vidrio - Envases</button>
+          <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="plastico-pet">Plástico - Envases PET</button>
+          <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="jabones">Jabones</button>
+          <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="sahumerios">Sahumerios</button>
+        </div>
+
+        <!-- Contenedor vacío: los productos se inyectan desde el panel administrativo -->
+        <div class="catalogo__grilla" id="contenedor-productos" data-origen="panel-admin" aria-live="polite"></div>
+        <p class="catalogo__vacio" id="mensaje-vacio-catalogo">No encontramos aromas con esa búsqueda.</p>
+
+        <!-- Galería comunidad -->
+        <div class="comunidad">
+          <a href="https://instagram.com/aura_deco2" class="comunidad__enlace" target="_blank" rel="noopener noreferrer">
+            <span class="comunidad__icono" aria-hidden="true"></span>
+            <span class="comunidad__usuario">Seguinos en @aura_deco2</span>
+          </a>
+
+          <div class="comunidad__grilla">
+            <a href="#" class="comunidad__tarjeta">
+              <img src="img/comunidad-1.jpg" alt="Vela artesanal encendida" class="comunidad__imagen" loading="lazy">
+            </a>
+            <a href="#" class="comunidad__tarjeta">
+              <img src="img/comunidad-2.jpg" alt="Colección de velas Ámbar Botánico" class="comunidad__imagen" loading="lazy">
+            </a>
+            <a href="#" class="comunidad__tarjeta">
+              <img src="img/comunidad-3.jpg" alt="Proceso artesanal en el taller" class="comunidad__imagen" loading="lazy">
+            </a>
+            <a href="#" class="comunidad__tarjeta">
+              <img src="img/comunidad-4.jpg" alt="Ritual aromático para el hogar" class="comunidad__imagen" loading="lazy">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calificaciones -->
+    <section class="calificaciones" aria-labelledby="calificaciones-titulo">
+      <div class="calificaciones__contenedor">
+        <aside class="calificaciones__resumen">
+          <p class="eyebrow">Opiniones reales</p>
+          <h2 id="calificaciones-titulo" class="calificaciones__titulo">Calificaciones</h2>
+
+          <div class="calificaciones__promedio">
+            <span class="calificaciones__numero">4,8</span>
+            <div class="calificaciones__meta">
+              <span class="calificaciones__estrellas" aria-label="4,8 de 5 estrellas">★★★★★</span>
+              <span class="calificaciones__total">Basado en 248 opiniones</span>
+            </div>
+          </div>
+
+          <ul class="calificaciones__desglose" aria-label="Distribución por estrellas">
+            <li class="calificaciones__fila">
+              <span>5</span>
+              <span class="calificaciones__barra"><span class="calificaciones__progreso calificaciones__progreso--5"></span></span>
+              <span>82%</span>
+            </li>
+            <li class="calificaciones__fila">
+              <span>4</span>
+              <span class="calificaciones__barra"><span class="calificaciones__progreso calificaciones__progreso--4"></span></span>
+              <span>14%</span>
+            </li>
+            <li class="calificaciones__fila">
+              <span>3</span>
+              <span class="calificaciones__barra"><span class="calificaciones__progreso calificaciones__progreso--3"></span></span>
+              <span>3%</span>
+            </li>
+            <li class="calificaciones__fila">
+              <span>2</span>
+              <span class="calificaciones__barra"><span class="calificaciones__progreso calificaciones__progreso--2"></span></span>
+              <span>1%</span>
+            </li>
+            <li class="calificaciones__fila">
+              <span>1</span>
+              <span class="calificaciones__barra"><span class="calificaciones__progreso calificaciones__progreso--1"></span></span>
+              <span>0%</span>
+            </li>
+          </ul>
+        </aside>
+
+        <div class="calificaciones__listado">
+          <div class="calificaciones__encabezado-lista">
+            <h3 class="calificaciones__subtitulo">Lo que dice nuestra comunidad</h3>
+            <div class="calificaciones__filtros" role="group" aria-label="Filtrar calificaciones">
+              <button class="calificaciones__filtro calificaciones__filtro--activo" type="button">Todas</button>
+              <button class="calificaciones__filtro" type="button">5 estrellas</button>
+              <button class="calificaciones__filtro" type="button">4 estrellas</button>
+            </div>
+          </div>
+
+          <div class="calificaciones__grilla">
+            <article class="resena">
+              <div class="resena__cabecera">
+                <div>
+                  <p class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+                  <h4 class="resena__autor">Mariana R.</h4>
+                </div>
+                <span class="resena__insignia">Compra verificada</span>
+              </div>
+              <p class="resena__texto">
+                El aroma es cálido y se siente en todo el ambiente sin resultar invasivo. La presentación llegó impecable.
+              </p>
+              <footer class="resena__pie">Lume · Higo &amp; Cedro · 12 de febrero de 2026</footer>
+            </article>
+
+            <article class="resena">
+              <div class="resena__cabecera">
+                <div>
+                  <p class="resena__estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+                  <h4 class="resena__autor">Sofía P.</h4>
+                </div>
+                <span class="resena__insignia">Compra verificada</span>
+              </div>
+              <p class="resena__texto">
+                El kit trae todo lo necesario y las instrucciones son muy claras. Fue un plan hermoso para hacer en casa.
+              </p>
+              <footer class="resena__pie">Kit Ritual en Casa · 28 de enero de 2026</footer>
+            </article>
+
+            <article class="resena">
+              <div class="resena__cabecera">
+                <div>
+                  <p class="resena__estrellas" aria-label="4 de 5 estrellas">★★★★☆</p>
+                  <h4 class="resena__autor">Lucía G.</h4>
+                </div>
+                <span class="resena__insignia">Compra verificada</span>
+              </div>
+              <p class="resena__texto">
+                Fragancia delicada y muy buena duración. Me gustaría que también estuviera disponible en un tamaño más grande.
+              </p>
+              <footer class="resena__pie">Calma · Té Blanco · 9 de enero de 2026</footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nuestra forma de hacer -->
+    <section class="esencia" id="nuestra-esencia" aria-labelledby="esencia-titulo">
+      <div class="esencia__contenedor">
+        <div class="esencia__media">
+          <img src="img/taller-botanico.jpg" alt="Hojas botánicas y libro de formulación" class="esencia__imagen" loading="lazy">
+          <div class="esencia__dato">
+            <span class="esencia__dato-numero">72 h</span>
+            <span class="esencia__dato-texto">de reposo para que cada aroma alcance su mejor expresión</span>
+          </div>
+        </div>
+
+        <div class="esencia__contenido">
+          <p class="eyebrow">Nuestra forma de hacer</p>
+          <h2 id="esencia-titulo" class="esencia__titulo">Menos prisa. Más intención.</h2>
+          <p class="esencia__descripcion">
+            Formulamos, mezclamos y vertemos cada pieza en nuestro taller. Elegimos ceras vegetales, mechas sin plomo y esencias de alta calidad para crear una combustión limpia y un aroma que acompaña sin invadir.
+          </p>
+
+          <ol class="esencia__pilares">
+            <li class="esencia__pilar">
+              <span class="esencia__indice">01</span>
+              <div class="esencia__pilar-texto">
+                <strong class="esencia__pilar-titulo">Ingredientes honestos</strong>
+                <p class="esencia__pilar-detalle">Conocemos el origen de cada materia prima.</p>
+              </div>
+            </li>
+            <li class="esencia__pilar">
+              <span class="esencia__indice">02</span>
+              <div class="esencia__pilar-texto">
+                <strong class="esencia__pilar-titulo">Producción consciente</strong>
+                <p class="esencia__pilar-detalle">Elaboramos solo lo necesario, sin excedentes.</p>
+              </div>
+            </li>
+            <li class="esencia__pilar">
+              <span class="esencia__indice">03</span>
+              <div class="esencia__pilar-texto">
+                <strong class="esencia__pilar-titulo">Envases que continúan</strong>
+                <p class="esencia__pilar-detalle">Diseñados para reutilizarse mucho después.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cita destacada -->
+    <section class="cita" aria-label="Testimonio destacado">
+      <div class="cita__contenedor">
+        <span class="cita__icono" aria-hidden="true">✦</span>
+        <blockquote class="cita__texto">
+          “Enciendo Lume al terminar el día y todo cambia de ritmo. El aroma es presente, elegante, nunca excesivo.”
+        </blockquote>
+        <p class="cita__autor">Elena M. · Cliente verificada</p>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="boletin" aria-labelledby="boletin-titulo">
+      <div class="boletin__contenedor">
+        <p class="boletin__eyebrow">Cartas desde el taller</p>
+        <h2 id="boletin-titulo" class="boletin__titulo">Sumate al Círculo Botánico</h2>
+        <p class="boletin__descripcion">
+          Recibí rituales, historias de ingredientes y acceso anticipado a nuestras pequeñas ediciones.
+        </p>
+        <form class="boletin__formulario" action="#" method="post">
+          <label for="email-boletin" class="boletin__etiqueta">Tu email</label>
+          <input type="email" id="email-boletin" name="email" class="boletin__campo" placeholder="Tu email" required>
+          <button type="submit" class="boletin__boton">Quiero sumarme</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="pie__contenedor">
+      <div class="pie__columnas">
+        <div class="pie__marca">
+          <div class="marca marca--pie">
+            <span class="marca__isotipo" aria-hidden="true"></span>
+            <span class="marca__nombre">AURA DECO</span>
+          </div>
+          <p class="pie__descripcion">Velas y objetos hechos a mano para habitar tu casa con todos los sentidos.</p>
+        </div>
+
+        <div class="pie__grupo">
+          <h3 class="pie__titulo">Colecciones</h3>
+          <ul class="pie__lista">
+            <li class="pie__item"><a href="#catalogo" class="pie__enlace">Velas</a></li>
+            <li class="pie__item"><a href="#catalogo" class="pie__enlace">Aromas</a></li>
+            <li class="pie__item"><a href="#catalogo" class="pie__enlace">Kits de creación</a></li>
+            <li class="pie__item"><a href="#catalogo" class="pie__enlace">Ediciones limitadas</a></li>
+          </ul>
+        </div>
+
+        <div class="pie__grupo">
+          <h3 class="pie__titulo">Ayuda</h3>
+          <ul class="pie__lista">
+            <li class="pie__item"><a href="#ayuda-envios" class="pie__enlace">Envíos y devoluciones</a></li>
+            <li class="pie__item"><a href="#ayuda-faq" class="pie__enlace">Preguntas frecuentes</a></li>
+            <li class="pie__item"><a href="#ayuda-cuidados" class="pie__enlace">Cuidados de tu vela</a></li>
+            <li class="pie__item"><a href="#ayuda-contacto" class="pie__enlace">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="pie__grupo">
+          <h3 class="pie__titulo">La marca</h3>
+          <ul class="pie__lista">
+            <li class="pie__item"><a href="#nuestra-esencia" class="pie__enlace">Nuestra historia</a></li>
+            <li class="pie__item"><a href="#nuestra-esencia" class="pie__enlace">El taller</a></li>
+            <li class="pie__item"><a href="#nuestra-esencia" class="pie__enlace">Ingredientes</a></li>
+            <li class="pie__item"><a href="#nuestra-esencia" class="pie__enlace">Puntos de venta</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie__base">
+        <p class="pie__copyright">© 2026 AURA DECO. Todos los derechos reservados.</p>
+        <p class="pie__legales">
+          <a href="#privacidad">Privacidad</a> · <a href="#cookies">Cookies</a> · <a href="#terminos">Términos</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante -->
+  <a href="#contacto-rapido" class="boton-flotante" aria-label="Asistente o contacto rápido">
+    <span class="boton-flotante__icono" aria-hidden="true"></span>
+  </a>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

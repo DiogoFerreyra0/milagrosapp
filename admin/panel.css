@@ -1,0 +1,662 @@
+/* ==========================================================================
+   PANEL ADMINISTRATIVO AURA DECO (MOBILE-FIRST + BEM EN ESPAÑOL)
+   ========================================================================== */
+.pagina--admin,
+.pagina--acceso {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100dvh;
+}
+
+/* ==========================================================================
+   1. PANTALLA DE LOGIN (admin/login.html)
+   ========================================================================== */
+.acceso {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+}
+
+.acceso__tarjeta {
+  width: min(100%, 27.5rem);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 14px 34px rgba(23, 50, 77, 0.08);
+}
+
+.acceso__cabecera {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.acceso__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.acceso__titulo {
+  font-family: var(--fuente-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--color-texto);
+}
+
+.acceso__subtitulo {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-texto-meta);
+  margin-top: 0.45rem;
+}
+
+.acceso__alerta {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  margin-bottom: 1.15rem;
+  background-color: var(--color-fondo-franja);
+  color: var(--color-texto);
+  border-left: 3px solid var(--color-acento-dorado);
+}
+
+.acceso__alerta[hidden] {
+  display: none;
+}
+
+.acceso__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.acceso__boton {
+  margin-top: 0.4rem;
+  width: 100%;
+  min-height: 3rem;
+  background-color: var(--color-texto);
+  color: var(--color-superficie);
+  border-radius: 6px;
+  font-size: var(--tamano-sm);
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.acceso__boton:hover {
+  background-color: var(--color-primario);
+}
+
+.acceso__pie {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+}
+
+.acceso__volver {
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  color: var(--color-acento-dorado);
+}
+
+/* ==========================================================================
+   2. BARRA SUPERIOR DE ADMINISTRACIÓN
+   ========================================================================== */
+.barra-admin {
+  background-color: var(--color-texto);
+  color: var(--color-superficie);
+  padding-block: 0.85rem;
+}
+
+.barra-admin__contenedor {
+  width: min(100% - 2rem, var(--ancho-contenedor));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.barra-admin__izquierda,
+.barra-admin__derecha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.barra-admin__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.barra-admin__isotipo {
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid rgba(225, 198, 111, 0.55);
+  border-radius: 50%;
+  position: relative;
+}
+
+.barra-admin__isotipo::after {
+  content: "";
+  position: absolute;
+  inset: 0.32rem;
+  border: 1.3px solid var(--color-acento-claro);
+  border-radius: 2px 8px 2px 8px;
+  transform: rotate(-20deg);
+}
+
+.barra-admin__nombre {
+  font-family: var(--fuente-serif);
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.barra-admin__etiqueta {
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+.barra-admin__usuario {
+  font-size: var(--tamano-xs);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.barra-admin__enlace-tienda {
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  color: var(--color-superficie);
+}
+
+.barra-admin__boton-salir {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  color: var(--color-superficie);
+  transition: background-color 0.2s ease;
+}
+
+.barra-admin__boton-salir:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   3. BLOQUES PRINCIPALES Y TABLAS
+   ========================================================================== */
+.admin-principal {
+  padding-block: var(--espacio-md) var(--espacio-lg);
+}
+
+.admin-principal__contenedor {
+  width: min(100% - 2rem, var(--ancho-contenedor));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.bloque-admin__cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-borde);
+  margin-bottom: 1.35rem;
+}
+
+.bloque-admin__titulo {
+  font-family: var(--fuente-serif);
+  font-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-texto);
+}
+
+.bloque-admin__subtitulo {
+  font-size: var(--tamano-sm);
+  color: var(--color-texto-suave);
+  margin-top: 0.35rem;
+}
+
+.bloque-admin__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bloque-admin__buscador {
+  min-height: 2.65rem;
+  padding: 0.55rem 0.95rem;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  font-size: var(--tamano-sm);
+  color: var(--color-texto);
+}
+
+.bloque-admin__buscador:focus {
+  outline: 2px solid var(--color-primario);
+  outline-offset: -1px;
+}
+
+/* Botones del panel */
+.boton-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.65rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 6px;
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.boton-admin--primario {
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+}
+
+.boton-admin--primario:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.boton-admin--dorado {
+  background-color: var(--color-acento-dorado);
+  color: var(--color-superficie);
+}
+
+.boton-admin--dorado:hover {
+  background-color: #74530C;
+}
+
+.boton-admin--neutro {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+}
+
+.boton-admin--neutro:hover {
+  border-color: var(--color-texto);
+}
+
+.boton-admin--tabla {
+  min-height: 2.15rem;
+  padding: 0.35rem 0.75rem;
+}
+
+/* Caja y tabla */
+.tabla-caja {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  overflow-x: auto;
+  box-shadow: 0 6px 20px rgba(23, 50, 77, 0.04);
+}
+
+.tabla-catalogo {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 48rem;
+  font-size: var(--tamano-sm);
+}
+
+.tabla-catalogo__th {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background-color: var(--color-fondo-franja);
+  color: var(--color-texto);
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-catalogo__th--num {
+  width: 3.5rem;
+}
+
+.tabla-catalogo__th--derecha {
+  text-align: right;
+}
+
+.tabla-catalogo td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid rgba(23, 50, 77, 0.08);
+  vertical-align: middle;
+}
+
+.tabla-catalogo tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-catalogo__miniatura {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: var(--color-fondo-franja);
+  border: 1px solid var(--color-borde);
+}
+
+.tabla-catalogo__titulo-prod {
+  display: block;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.tabla-catalogo__desc-prod {
+  display: block;
+  font-size: var(--tamano-xs);
+  color: var(--color-texto-meta);
+  margin-top: 0.15rem;
+  max-width: 28ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pildora-categoria {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 5px;
+  background-color: var(--color-fondo-franja);
+  color: var(--color-primario);
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+}
+
+.tabla-catalogo__acciones-celda {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.tabla-caja__vacio {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  font-size: var(--tamano-sm);
+  color: var(--color-texto-meta);
+}
+
+/* ==========================================================================
+   4. MODAL CREAR / EDITAR PRODUCTO (2 COLUMNAS COMO TU CAPTURA)
+   ========================================================================== */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background-color: rgba(15, 23, 30, 0.52);
+}
+
+.modal-fondo[hidden] {
+  display: none;
+}
+
+.modal-producto {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  width: min(100% - 1.5rem, 62rem);
+  max-height: calc(100dvh - 2rem);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 48px rgba(15, 23, 30, 0.22);
+}
+
+.modal-producto[hidden] {
+  display: none;
+}
+
+.modal-producto__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.modal-producto__titulo {
+  font-family: var(--fuente-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-texto);
+}
+
+.modal-producto__cerrar {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: var(--color-texto-meta);
+}
+
+.modal-producto__formulario {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-producto__cuerpo {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow-y: auto;
+}
+
+.modal-producto__columna-principal {
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.modal-producto__columna-lateral {
+  padding: 1.35rem 1.5rem;
+  background-color: var(--color-fondo);
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo-grupo__etiqueta {
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.campo-grupo__obligatorio {
+  color: #C83E37;
+}
+
+.campo-grupo__ayuda {
+  font-size: 0.6875rem;
+  color: var(--color-texto-meta);
+}
+
+.campo-formulario {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.85rem;
+  background-color: var(--color-superficie);
+  border: 1px solid rgba(23, 50, 77, 0.22);
+  border-radius: 6px;
+  font-size: var(--tamano-sm);
+  color: var(--color-texto);
+}
+
+.campo-formulario--area {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.campo-formulario:focus {
+  outline: 2px solid var(--color-primario);
+  outline-offset: -1px;
+}
+
+/* Selector de imagen con vista previa */
+.selector-archivo {
+  position: relative;
+  border: 1px dashed rgba(23, 50, 77, 0.3);
+  border-radius: 6px;
+  background-color: var(--color-fondo);
+  padding: 0.75rem;
+}
+
+.selector-archivo__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.selector-archivo__vacio {
+  padding-block: 0.65rem;
+  text-align: center;
+  font-size: var(--tamano-xs);
+  color: var(--color-texto-meta);
+}
+
+.selector-archivo__vacio[hidden],
+.selector-archivo__preview[hidden] {
+  display: none;
+}
+
+.selector-archivo__preview {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.selector-archivo__miniatura {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--color-borde);
+  flex-shrink: 0;
+}
+
+.selector-archivo__datos {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.selector-archivo__nombre {
+  font-size: var(--tamano-xs);
+  color: var(--color-texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selector-archivo__meta {
+  font-size: 0.6875rem;
+  color: var(--color-texto-meta);
+}
+
+.selector-archivo__botones {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.selector-archivo__btn {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-superficie);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+.casilla-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--tamano-sm);
+  font-weight: 700;
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.casilla-admin input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--color-primario);
+}
+
+.modal-producto__pie {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-borde);
+  background-color: var(--color-superficie);
+}
+
+/* ==========================================================================
+   5. RESPONSIVE TABLET Y ESCRITORIO (768px+)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .bloque-admin__cabecera {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .bloque-admin__acciones {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .bloque-admin__buscador {
+    min-width: 16.5rem;
+  }
+
+  .modal-producto__cuerpo {
+    grid-template-columns: 1.55fr 1fr;
+  }
+
+  .modal-producto__columna-lateral {
+    border-top: none;
+    border-left: 1px solid var(--color-borde);
+  }
+}
