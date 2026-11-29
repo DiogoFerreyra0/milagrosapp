@@ -1,13 +1,32 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AURA DECO — Velas y objetos para el hogar elaborados a mano con ingredientes conscientes. Aromas que hacen de tu casa un refugio.">
-  <title>AURA DECO | Velas y objetos artesanales</title>
+  <meta name="description" content="Velas artesanales, objetos para el hogar e insumos para tus creaciones. Aromas que hacen de tu casa un refugio.">
+  <title>AURA DECO | Velas &amp; deco</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body class="pagina">
+
+  <!-- Animación inicial de carga (se oculta automáticamente al finalizar) -->
+  <div class="cargador-vela" role="status" aria-live="polite" aria-label="Cargando AURA DECO">
+    <div class="cargador-vela__contenido">
+      <svg viewBox="0 0 120 150" class="cargador-vela__svg" aria-hidden="true">
+        <path class="cargador-vela__llama" d="M60 8C48 23 46 34 52 42c2.3 3.1 5 4.8 8 5 3-.2 5.7-1.9 8-5 6-8 4-19-8-34Z" fill="#b86a4b"></path>
+        <path d="M60 47v14" stroke="#20372f" stroke-width="3" stroke-linecap="round"></path>
+        <path d="M28 62c8-4 56-4 64 0v67c-8 8-56 8-64 0V62Z" fill="#eee5d7" stroke="#20372f" stroke-width="2"></path>
+        <ellipse cx="60" cy="62" rx="32" ry="8" fill="#f7f4ee" stroke="#20372f" stroke-width="2"></ellipse>
+        <path d="M37 70v48" stroke="#d7c9b7" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+      <p class="cargador-vela__marca">AURA DECO</p>
+      <p class="cargador-vela__texto">Encendiendo tu momento</p>
+    </div>
+  </div>
 
   <!-- Barra de anuncio superior -->
   <div class="barra-anuncio" role="region" aria-label="Promoción de envío">
@@ -18,14 +37,18 @@
   <header class="cabecera">
     <div class="cabecera__contenedor">
       <button class="cabecera__boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion-principal">
-        <span class="cabecera__lineas-menu" aria-hidden="true"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+        </svg>
       </button>
 
       <a href="#inicio" class="marca">
         <span class="marca__isotipo" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 4c-7.5.1-13 2.6-15.5 7.4C2.4 15.5 5 20 9.4 20 16.1 20 20 12.2 20 4Z"></path>
+            <path d="M4 20c2.5-5.1 6.2-8.7 11-11"></path>
           </svg>
         </span>
         <span class="marca__textos">
@@ -37,24 +60,24 @@
       <nav class="navegacion" id="navegacion-principal" aria-label="Navegación principal">
         <ul class="navegacion__lista">
           <li class="navegacion__item"><a href="#catalogo" class="navegacion__enlace">Tienda</a></li>
-          <li class="navegacion__item"><a href="#rituales" class="navegacion__enlace">Velas</a></li>
-          <li class="navegacion__item"><a href="#rituales" class="navegacion__enlace">Aromas</a></li>
+          <li class="navegacion__item"><a href="#catalogo" class="navegacion__enlace" data-ir-categoria="velas">Velas</a></li>
+          <li class="navegacion__item"><a href="#catalogo" class="navegacion__enlace" data-ir-categoria="aromas">Aromas</a></li>
           <li class="navegacion__item"><a href="#nuestra-esencia" class="navegacion__enlace">Nuestra esencia</a></li>
         </ul>
       </nav>
 
       <div class="cabecera__utilidades">
         <button class="cabecera__icono-btn" type="button" id="boton-abrir-buscador" aria-label="Buscar" aria-expanded="false" aria-controls="barra-busqueda">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-3.5-3.5"></path>
+            <path d="m20 20-4-4"></path>
           </svg>
         </button>
 
         <button class="cabecera__icono-btn cabecera__boton-bolsa" type="button" id="boton-abrir-bolsa" aria-label="Bolsa con 0 productos" aria-expanded="false" aria-controls="cajon-bolsa">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 8h12l1 12H5L6 8Z"></path>
-            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+            <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
           </svg>
           <span class="cabecera__contador-bolsa" id="contador-bolsa">0</span>
         </button>
@@ -65,9 +88,9 @@
     <div class="buscador-desplegable" id="barra-busqueda" role="region" aria-label="Buscador de productos" hidden>
       <div class="buscador-desplegable__contenedor">
         <form class="buscador" role="search" id="formulario-busqueda">
-          <svg class="buscador__lupa" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="buscador__lupa" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-3.5-3.5"></path>
+            <path d="m20 20-4-4"></path>
           </svg>
           <label for="input-busqueda" class="buscador__etiqueta">Buscá por aroma, ingrediente o producto</label>
           <input
@@ -75,26 +98,35 @@
             id="input-busqueda"
             name="busqueda"
             class="buscador__campo"
-            placeholder="Buscá por aroma, ingrediente o producto..."
+            placeholder="Buscá por aroma, ingrediente o producto…"
             autocomplete="off"
           >
-          <button type="button" class="buscador__limpiar" id="boton-limpiar-busqueda" aria-label="Limpiar búsqueda" hidden>×</button>
+          <button type="button" class="buscador__limpiar" id="boton-limpiar-busqueda" aria-label="Limpiar búsqueda" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12"></path>
+              <path d="m18 6-12 12"></path>
+            </svg>
+          </button>
         </form>
       </div>
     </div>
   </header>
 
-  <!-- Fondo oscuro para el cajón lateral -->
+  <!-- Fondo oscuro y cajón lateral flotante: Tu bolsa -->
   <div class="fondo-oscuro" id="fondo-bolsa" hidden></div>
 
-  <!-- Cajón lateral: Tu bolsa -->
   <aside class="bolsa" id="cajon-bolsa" role="dialog" aria-modal="true" aria-labelledby="titulo-bolsa" hidden>
     <div class="bolsa__cabecera">
       <div class="bolsa__titulos">
         <h2 id="titulo-bolsa" class="bolsa__titulo">Tu bolsa</h2>
         <p class="bolsa__cantidad" id="texto-cantidad-bolsa">0 productos</p>
       </div>
-      <button class="bolsa__cerrar" type="button" id="boton-cerrar-bolsa" aria-label="Cerrar bolsa">×</button>
+      <button class="bolsa__cerrar" type="button" id="boton-cerrar-bolsa" aria-label="Cerrar bolsa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 6 12 12"></path>
+          <path d="m18 6-12 12"></path>
+        </svg>
+      </button>
     </div>
 
     <div class="bolsa__envio">
@@ -107,12 +139,12 @@
     <div class="bolsa__cuerpo">
       <!-- Estado vacío -->
       <div class="bolsa__vacia" id="bolsa-vacia">
-        <svg class="bolsa__icono-vacia" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="bolsa__icono-vacia" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 8h12l1 12H5L6 8Z"></path>
-          <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
         </svg>
         <p class="bolsa__mensaje-vacia">Tu bolsa está esperando</p>
-        <a href="#catalogo" class="bolsa__boton-descubrir" id="boton-descubrir-aromas">DESCUBRIR AROMAS</a>
+        <a href="#catalogo" class="boton boton--primario bolsa__boton-descubrir" id="boton-descubrir-aromas">Descubrir aromas</a>
       </div>
 
       <!-- Contenedor vacío para ítems inyectados por JS -->
@@ -121,10 +153,17 @@
 
     <footer class="bolsa__pie" id="pie-bolsa" hidden>
       <div class="bolsa__subtotal-fila">
-        <span class="bolsa__subtotal-etiqueta">Subtotal</span>
+        <span class="bolsa__subtotal-etiqueta">Total</span>
         <strong class="bolsa__subtotal-monto" id="subtotal-bolsa">$ 0</strong>
       </div>
-      <button type="button" class="bolsa__boton-finalizar" id="boton-finalizar-pedido">Finalizar compra</button>
+      <p class="bolsa__nota-envio">Impuestos incluidos. El envío se coordina en el próximo paso.</p>
+      <button type="button" class="boton boton--primario bolsa__boton-finalizar" id="boton-finalizar-pedido">
+        <span>Finalizar compra</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
     </footer>
   </aside>
 
@@ -134,9 +173,9 @@
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="hero__contenedor">
         <div class="hero__contenido">
-          <p class="eyebrow">Artesanía que se respira</p>
+          <span class="eyebrow">Artesanía que se respira</span>
           <h1 id="hero-titulo" class="hero__titulo">
-            Aromas que hacen de tu casa <span class="hero__titulo-acento">un refugio.</span>
+            Aromas que hacen de tu casa <em class="hero__titulo-acento">un refugio.</em>
           </h1>
           <p class="hero__descripcion">
             Velas y objetos para el hogar elaborados a mano con ingredientes conscientes. Diseñados para bajar el ritmo y disfrutar lo cotidiano.
@@ -145,7 +184,7 @@
           <div class="hero__acciones">
             <a href="#catalogo" class="boton boton--primario">
               <span>Explorar la colección</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m13 6 6 6-6 6"></path>
               </svg>
@@ -155,20 +194,20 @@
 
           <ul class="hero__sellos">
             <li class="hero__sello">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6 9 17l-5-5"></path>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4 4L19 6"></path>
               </svg>
               <span>100% cera vegetal</span>
             </li>
             <li class="hero__sello">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6 9 17l-5-5"></path>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4 4L19 6"></path>
               </svg>
               <span>Sin tóxicos</span>
             </li>
             <li class="hero__sello">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6 9 17l-5-5"></path>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4 4L19 6"></path>
               </svg>
               <span>Hecho en Argentina</span>
             </li>
@@ -177,7 +216,7 @@
 
         <div class="hero__media">
           <div class="hero__marco">
-            <img src="img/hero-vela.jpg" alt="Vela artesanal encendida en un ambiente cálido" class="hero__imagen">
+            <img src="images/hero-candle.jpg" alt="Vela artesanal encendida en un ambiente cálido" class="hero__imagen">
             <span class="hero__insignia">Vertido<br>a mano</span>
 
             <div class="hero__tarjeta-destacada">
@@ -194,9 +233,9 @@
                 data-nombre="Lume · Higo & Cedro"
                 data-variante="Aroma de temporada"
                 data-precio="28000"
-                data-imagen="img/hero-vela.jpg"
+                data-imagen="images/hero-candle.jpg"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 5v14"></path>
                   <path d="M5 12h14"></path>
                 </svg>
@@ -213,11 +252,11 @@
         <ul class="beneficios__lista">
           <li class="beneficios__item">
             <span class="beneficios__icono" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 17h4V5H2v12h3"></path>
-                <path d="M14 9h4l4 4v4h-3"></path>
-                <circle cx="7.5" cy="17.5" r="2.5"></circle>
-                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h11v11H3z"></path>
+                <path d="M14 10h4l3 3v4h-7z"></path>
+                <circle cx="7" cy="19" r="2"></circle>
+                <circle cx="18" cy="19" r="2"></circle>
               </svg>
             </span>
             <div class="beneficios__texto">
@@ -228,8 +267,9 @@
 
           <li class="beneficios__item">
             <span class="beneficios__icono" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3 1.2 4.8L18 9l-4.8 1.2L12 15l-1.2-4.8L6 9l4.8-1.2L12 3Z"></path>
+                <path d="m19 15 .6 2.4L22 18l-2.4.6L19 21l-.6-2.4L16 18l2.4-.6L19 15Z"></path>
               </svg>
             </span>
             <div class="beneficios__texto">
@@ -240,9 +280,9 @@
 
           <li class="beneficios__item">
             <span class="beneficios__icono" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 4c-7.5.1-13 2.6-15.5 7.4C2.4 15.5 5 20 9.4 20 16.1 20 20 12.2 20 4Z"></path>
+                <path d="M4 20c2.5-5.1 6.2-8.7 11-11"></path>
               </svg>
             </span>
             <div class="beneficios__texto">
@@ -253,7 +293,7 @@
 
           <li class="beneficios__item">
             <span class="beneficios__icono" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
                 <path d="m9 12 2 2 4-4"></path>
               </svg>
@@ -267,13 +307,13 @@
       </div>
     </section>
 
-    <!-- 3. COMPRA POR RITUAL (Categorías visuales del diseño) -->
+    <!-- 3. COMPRA POR RITUAL -->
     <section class="rituales" id="rituales" aria-labelledby="rituales-titulo">
       <div class="rituales__contenedor">
         <header class="rituales__cabecera">
-          <div class="rituales__titulos">
-            <p class="eyebrow">Encuentra tu momento</p>
-            <h2 id="rituales-titulo" class="rituales__titulo">Compra por ritual</h2>
+          <div>
+            <span class="eyebrow">Encuentra tu momento</span>
+            <h2 id="rituales-titulo" class="titulo-seccion rituales__titulo">Compra por ritual</h2>
           </div>
           <p class="rituales__bajada">
             Cada aroma nace para acompañar una pausa distinta. Elegí cómo querés sentir tu espacio.
@@ -282,13 +322,13 @@
 
         <div class="rituales__grilla" id="contenedor-rituales">
           <a href="#catalogo" class="rituales__tarjeta" data-ritual-categoria="velas">
-            <img src="img/ritual-velas.jpg" alt="Velas de autor" class="rituales__tarjeta-imagen" loading="lazy">
+            <img src="images/amber-candles.jpg" alt="Velas de autor" class="rituales__tarjeta-imagen" loading="lazy">
             <div class="rituales__tarjeta-cuerpo">
               <h3 class="rituales__tarjeta-titulo">Velas de autor</h3>
               <p class="rituales__tarjeta-subtitulo">Cera vegetal y mechas de algodón</p>
               <span class="rituales__tarjeta-accion">
                 <span>Descubrir</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m13 6 6 6-6 6"></path>
                 </svg>
@@ -297,13 +337,13 @@
           </a>
 
           <a href="#catalogo" class="rituales__tarjeta" data-ritual-categoria="aromas">
-            <img src="img/ritual-aromas.jpg" alt="Aromas para el hogar" class="rituales__tarjeta-imagen" loading="lazy">
+            <img src="images/glass-candle.jpg" alt="Aromas para el hogar" class="rituales__tarjeta-imagen" loading="lazy">
             <div class="rituales__tarjeta-cuerpo">
               <h3 class="rituales__tarjeta-titulo">Aromas para el hogar</h3>
               <p class="rituales__tarjeta-subtitulo">Brumas, aceites y difusores</p>
               <span class="rituales__tarjeta-accion">
                 <span>Descubrir</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m13 6 6 6-6 6"></path>
                 </svg>
@@ -312,13 +352,13 @@
           </a>
 
           <a href="#catalogo" class="rituales__tarjeta" data-ritual-categoria="materiales">
-            <img src="img/ritual-crear.jpg" alt="Creá tu propio ritual" class="rituales__tarjeta-imagen" loading="lazy">
+            <img src="images/handmade-jar.jpg" alt="Creá tu propio ritual" class="rituales__tarjeta-imagen" loading="lazy">
             <div class="rituales__tarjeta-cuerpo">
               <h3 class="rituales__tarjeta-titulo">Creá tu propio ritual</h3>
               <p class="rituales__tarjeta-subtitulo">Materiales y kits completos</p>
               <span class="rituales__tarjeta-accion">
                 <span>Descubrir</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m13 6 6 6-6 6"></path>
                 </svg>
@@ -327,13 +367,13 @@
           </a>
 
           <a href="#catalogo" class="rituales__tarjeta" data-ritual-categoria="insumos-velas">
-            <img src="img/ritual-insumos.jpg" alt="Insumos para velas" class="rituales__tarjeta-imagen" loading="lazy">
+            <img src="images/insumos-velas.jpg" alt="Insumos para velas" class="rituales__tarjeta-imagen" loading="lazy">
             <div class="rituales__tarjeta-cuerpo">
               <h3 class="rituales__tarjeta-titulo">Insumos para velas</h3>
               <p class="rituales__tarjeta-subtitulo">Ceras, pabilos, esencias y accesorios</p>
               <span class="rituales__tarjeta-accion">
                 <span>Descubrir</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m13 6 6 6-6 6"></path>
                 </svg>
@@ -342,13 +382,13 @@
           </a>
 
           <a href="#catalogo" class="rituales__tarjeta" data-ritual-categoria="plastico-pet">
-            <img src="img/ritual-pet.jpg" alt="Envases PET" class="rituales__tarjeta-imagen" loading="lazy">
+            <img src="images/envases-pet.jpg" alt="Envases PET" class="rituales__tarjeta-imagen" loading="lazy">
             <div class="rituales__tarjeta-cuerpo">
               <h3 class="rituales__tarjeta-titulo">Envases PET</h3>
               <p class="rituales__tarjeta-subtitulo">Botellas y gatillos para home spray</p>
               <span class="rituales__tarjeta-accion">
                 <span>Descubrir</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m13 6 6 6-6 6"></path>
                 </svg>
@@ -357,13 +397,13 @@
           </a>
 
           <a href="#catalogo" class="rituales__tarjeta" data-ritual-categoria="jabones">
-            <img src="img/ritual-jabones.jpg" alt="Bases para jabones" class="rituales__tarjeta-imagen" loading="lazy">
+            <img src="images/insumos-jabones.jpg" alt="Bases para jabones" class="rituales__tarjeta-imagen" loading="lazy">
             <div class="rituales__tarjeta-cuerpo">
               <h3 class="rituales__tarjeta-titulo">Bases para jabones</h3>
               <p class="rituales__tarjeta-subtitulo">Glicerinas y colorantes</p>
               <span class="rituales__tarjeta-accion">
                 <span>Descubrir</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m13 6 6 6-6 6"></path>
                 </svg>
@@ -372,13 +412,13 @@
           </a>
 
           <a href="#catalogo" class="rituales__tarjeta" data-ritual-categoria="sahumerios">
-            <img src="img/ritual-sahumerios.jpg" alt="Sahumerios" class="rituales__tarjeta-imagen" loading="lazy">
+            <img src="images/botanicals.jpg" alt="Sahumerios" class="rituales__tarjeta-imagen" loading="lazy">
             <div class="rituales__tarjeta-cuerpo">
               <h3 class="rituales__tarjeta-titulo">Sahumerios</h3>
               <p class="rituales__tarjeta-subtitulo">Nuevos insumos próximamente</p>
               <span class="rituales__tarjeta-accion">
                 <span>Descubrir</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m13 6 6 6-6 6"></path>
                 </svg>
@@ -393,8 +433,8 @@
     <section class="catalogo" id="catalogo" aria-labelledby="catalogo-titulo">
       <div class="catalogo__contenedor">
         <header class="catalogo__cabecera">
-          <p class="eyebrow">Catálogo AURA DECO</p>
-          <h2 id="catalogo-titulo" class="catalogo__titulo">Todo para crear y habitar despacio</h2>
+          <span class="eyebrow">Catálogo AURA DECO</span>
+          <h2 id="catalogo-titulo" class="titulo-seccion catalogo__titulo">Todo para crear y habitar despacio</h2>
           <p class="catalogo__bajada">Velas, aromas e insumos seleccionados para tus creaciones artesanales.</p>
         </header>
 
@@ -410,33 +450,99 @@
           <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="sahumerios">Sahumerios</button>
         </div>
 
-        <!-- Productos inyectados dinámicamente desde el panel administrativo -->
+        <!-- Contenedor vacío para inyectar los productos desde tu panel administrativo -->
         <div class="catalogo__grilla" id="contenedor-productos" data-origen="panel-admin" aria-live="polite"></div>
         <p class="catalogo__vacio" id="mensaje-vacio-catalogo">No encontramos aromas con esa búsqueda.</p>
 
-        <!-- Galería comunidad Instagram -->
+        <!-- Plantilla de referencia (oculta) con las clases BEM exactas para tu panel/JS -->
+        <template id="plantilla-producto">
+          <article class="producto-tarjeta" data-categoria="" data-busqueda="">
+            <div class="producto-tarjeta__media">
+              <img src="" alt="" class="producto-tarjeta__imagen" loading="lazy">
+              <span class="producto-tarjeta__etiqueta"></span>
+              <button type="button" class="producto-tarjeta__favorito" aria-label="Agregar a favoritos">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"></path>
+                </svg>
+              </button>
+              <button type="button" class="producto-tarjeta__agregar-hover" data-agregar-bolsa>
+                <span>Agregar a la bolsa</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="producto-tarjeta__cuerpo">
+              <div class="producto-tarjeta__encabezado">
+                <h3 class="producto-tarjeta__titulo"></h3>
+                <span class="producto-tarjeta__rating"></span>
+              </div>
+              <p class="producto-tarjeta__aroma"></p>
+              <div class="producto-tarjeta__pie">
+                <span class="producto-tarjeta__precio"></span>
+                <button type="button" class="producto-tarjeta__agregar-movil" data-agregar-bolsa aria-label="Agregar a la bolsa">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </template>
+
+        <!-- Comunidad Instagram -->
         <div class="comunidad">
-          <a href="https://instagram.com/aura_deco2" class="comunidad__enlace" target="_blank" rel="noopener noreferrer">
-            <svg class="comunidad__icono" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
-              <circle cx="12" cy="12" r="4.2"></circle>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          <a href="https://www.instagram.com/aura_deco2/" class="comunidad__enlace" target="_blank" rel="noopener noreferrer" aria-label="Seguir a AURA DECO en Instagram">
+            <svg class="comunidad__icono" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5.5"></rect>
+              <circle cx="12" cy="12" r="4.25"></circle>
+              <circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
             </svg>
-            <span class="comunidad__usuario">Seguinos en @aura_deco2</span>
+            <span class="comunidad__usuario">Seguinos en <strong class="comunidad__arroba">@aura_deco2</strong></span>
           </a>
 
           <div class="comunidad__grilla">
-            <a href="https://instagram.com/aura_deco2" class="comunidad__tarjeta" target="_blank" rel="noopener noreferrer">
-              <img src="img/comunidad-1.jpg" alt="Vela artesanal encendida" class="comunidad__imagen" loading="lazy">
+            <a href="https://www.instagram.com/aura_deco2/" class="comunidad__tarjeta" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Vela artesanal encendida">
+              <img src="images/hero-candle.jpg" alt="Vela artesanal encendida" class="comunidad__imagen" loading="lazy">
+              <span class="comunidad__velo" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5.5"></rect>
+                  <circle cx="12" cy="12" r="4.25"></circle>
+                  <circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
             </a>
-            <a href="https://instagram.com/aura_deco2" class="comunidad__tarjeta" target="_blank" rel="noopener noreferrer">
-              <img src="img/comunidad-2.jpg" alt="Colección de velas Ámbar Botánico" class="comunidad__imagen" loading="lazy">
+            <a href="https://www.instagram.com/aura_deco2/" class="comunidad__tarjeta" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Colección de velas Ámbar Botánico">
+              <img src="images/amber-candles.jpg" alt="Colección de velas Ámbar Botánico" class="comunidad__imagen" loading="lazy">
+              <span class="comunidad__velo" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5.5"></rect>
+                  <circle cx="12" cy="12" r="4.25"></circle>
+                  <circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
             </a>
-            <a href="https://instagram.com/aura_deco2" class="comunidad__tarjeta" target="_blank" rel="noopener noreferrer">
-              <img src="img/comunidad-3.jpg" alt="Proceso artesanal en el taller" class="comunidad__imagen" loading="lazy">
+            <a href="https://www.instagram.com/aura_deco2/" class="comunidad__tarjeta" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Proceso artesanal en el taller">
+              <img src="images/handmade-jar.jpg" alt="Proceso artesanal en el taller" class="comunidad__imagen" loading="lazy">
+              <span class="comunidad__velo" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5.5"></rect>
+                  <circle cx="12" cy="12" r="4.25"></circle>
+                  <circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
             </a>
-            <a href="https://instagram.com/aura_deco2" class="comunidad__tarjeta" target="_blank" rel="noopener noreferrer">
-              <img src="img/comunidad-4.jpg" alt="Ritual aromático para el hogar" class="comunidad__imagen" loading="lazy">
+            <a href="https://www.instagram.com/aura_deco2/" class="comunidad__tarjeta" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Ritual aromático para el hogar">
+              <img src="images/tray-candle.jpg" alt="Ritual aromático para el hogar" class="comunidad__imagen" loading="lazy">
+              <span class="comunidad__velo" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5.5"></rect>
+                  <circle cx="12" cy="12" r="4.25"></circle>
+                  <circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
             </a>
           </div>
         </div>
@@ -447,14 +553,14 @@
     <section class="calificaciones" aria-labelledby="calificaciones-titulo">
       <div class="calificaciones__contenedor">
         <aside class="calificaciones__resumen">
-          <p class="eyebrow">Opiniones reales</p>
-          <h2 id="calificaciones-titulo" class="calificaciones__titulo">Calificaciones</h2>
+          <span class="eyebrow">Opiniones reales</span>
+          <h2 id="calificaciones-titulo" class="titulo-seccion calificaciones__titulo">Calificaciones</h2>
 
           <div class="calificaciones__promedio">
-            <span class="calificaciones__numero">4,8</span>
+            <strong class="calificaciones__numero">4,8</strong>
             <div class="calificaciones__meta">
-              <span class="calificaciones__estrellas" aria-label="4,8 de 5 estrellas">★★★★★</span>
-              <span class="calificaciones__total">Basado en 248 opiniones</span>
+              <p class="calificaciones__estrellas" aria-label="4,8 de 5 estrellas">★★★★★</p>
+              <p class="calificaciones__total">Basado en 248 opiniones</p>
             </div>
           </div>
 
@@ -529,7 +635,7 @@
             <article class="resena" data-estrellas="4">
               <div class="resena__cabecera">
                 <div>
-                  <p class="resena__estrellas" aria-label="4 de 5 estrellas">★★★★☆</p>
+                  <p class="resena__estrellas" aria-label="4 de 5 estrellas">★★★★<span class="resena__estrella-inactiva">★</span></p>
                   <h4 class="resena__autor">Lucía G.</h4>
                 </div>
                 <span class="resena__insignia">Compra verificada</span>
@@ -548,18 +654,18 @@
     <section class="esencia" id="nuestra-esencia" aria-labelledby="esencia-titulo">
       <div class="esencia__contenedor">
         <div class="esencia__media">
-          <img src="img/taller-botanico.jpg" alt="Hojas botánicas y libro de formulación" class="esencia__imagen" loading="lazy">
+          <img src="images/botanicals.jpg" alt="Hojas botánicas y libro de formulación" class="esencia__imagen" loading="lazy">
           <div class="esencia__dato">
-            <span class="esencia__dato-numero">72 h</span>
-            <span class="esencia__dato-texto">de reposo para que cada aroma alcance su mejor expresión</span>
+            <p class="esencia__dato-numero">72 h</p>
+            <p class="esencia__dato-texto">de reposo para que cada aroma alcance su mejor expresión</p>
           </div>
         </div>
 
         <div class="esencia__contenido">
-          <p class="eyebrow">Nuestra forma de hacer</p>
-          <h2 id="esencia-titulo" class="esencia__titulo">
+          <span class="eyebrow">Nuestra forma de hacer</span>
+          <h2 id="esencia-titulo" class="titulo-seccion esencia__titulo">
             Menos prisa.<br>
-            <span class="esencia__titulo-acento">Más intención.</span>
+            <em class="esencia__titulo-acento">Más intención.</em>
           </h2>
           <p class="esencia__descripcion">
             Formulamos, mezclamos y vertemos cada pieza en nuestro taller. Elegimos ceras vegetales, mechas sin plomo y esencias de alta calidad para crear una combustión limpia y un aroma que acompaña sin invadir.
@@ -569,21 +675,21 @@
             <li class="esencia__pilar">
               <span class="esencia__indice">01</span>
               <div class="esencia__pilar-texto">
-                <strong class="esencia__pilar-titulo">Ingredientes honestos</strong>
+                <p class="esencia__pilar-titulo">Ingredientes honestos</p>
                 <p class="esencia__pilar-detalle">Conocemos el origen de cada materia prima.</p>
               </div>
             </li>
             <li class="esencia__pilar">
               <span class="esencia__indice">02</span>
               <div class="esencia__pilar-texto">
-                <strong class="esencia__pilar-titulo">Producción consciente</strong>
+                <p class="esencia__pilar-titulo">Producción consciente</p>
                 <p class="esencia__pilar-detalle">Elaboramos solo lo necesario, sin excedentes.</p>
               </div>
             </li>
             <li class="esencia__pilar">
               <span class="esencia__indice">03</span>
               <div class="esencia__pilar-texto">
-                <strong class="esencia__pilar-titulo">Envases que continúan</strong>
+                <p class="esencia__pilar-titulo">Envases que continúan</p>
                 <p class="esencia__pilar-detalle">Diseñados para reutilizarse mucho después.</p>
               </div>
             </li>
@@ -596,8 +702,9 @@
     <section class="cita" aria-label="Testimonio destacado">
       <div class="cita__contenedor">
         <span class="cita__icono" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path>
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3 1.2 4.8L18 9l-4.8 1.2L12 15l-1.2-4.8L6 9l4.8-1.2L12 3Z"></path>
+            <path d="m19 15 .6 2.4L22 18l-2.4.6L19 21l-.6-2.4L16 18l2.4-.6L19 15Z"></path>
           </svg>
         </span>
         <blockquote class="cita__texto">
@@ -610,8 +717,8 @@
     <!-- 8. NEWSLETTER (CÍRCULO BOTÁNICO) -->
     <section class="boletin" aria-labelledby="boletin-titulo">
       <div class="boletin__contenedor">
-        <p class="boletin__eyebrow">Cartas desde el taller</p>
-        <h2 id="boletin-titulo" class="boletin__titulo">Sumate al Mundo Aromatico</h2>
+        <span class="boletin__eyebrow">Cartas desde el taller</span>
+        <h2 id="boletin-titulo" class="boletin__titulo">Sumate al Círculo Botánico</h2>
         <p class="boletin__descripcion">
           Recibí rituales, historias de ingredientes y acceso anticipado a nuestras pequeñas ediciones.
         </p>
@@ -625,16 +732,16 @@
 
   </main>
 
-  <!-- 9. PIE DE PÁGINA -->
+  <!-- 9. PIE DE PÁGINA (con paneles informativos interactivos <details> como en Figma Make) -->
   <footer class="pie">
     <div class="pie__contenedor">
       <div class="pie__columnas">
         <div class="pie__marca">
           <div class="marca marca--pie">
             <span class="marca__isotipo marca__isotipo--pie" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 4c-7.5.1-13 2.6-15.5 7.4C2.4 15.5 5 20 9.4 20 16.1 20 20 12.2 20 4Z"></path>
+                <path d="M4 20c2.5-5.1 6.2-8.7 11-11"></path>
               </svg>
             </span>
             <span class="marca__nombre">AURA DECO</span>
@@ -644,48 +751,143 @@
 
         <div class="pie__grupo">
           <h3 class="pie__titulo">Colecciones</h3>
-          <ul class="pie__lista">
-            <li class="pie__item"><a href="#catalogo" class="pie__enlace">Velas</a></li>
-            <li class="pie__item"><a href="#catalogo" class="pie__enlace">Aromas</a></li>
-            <li class="pie__item"><a href="#catalogo" class="pie__enlace">Kits de creación</a></li>
-            <li class="pie__item"><a href="#catalogo" class="pie__enlace">Ediciones limitadas</a></li>
-          </ul>
+          <div class="pie__lista">
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Velas</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">Colecciones</span>
+                <p class="pie__popover-titulo">Velas</p>
+                <p class="pie__popover-texto">Velas de cera vegetal vertidas a mano en pequeños lotes. Elegí entre perfiles frescos, florales, amaderados y gourmand.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Aromas</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">Colecciones</span>
+                <p class="pie__popover-titulo">Aromas</p>
+                <p class="pie__popover-texto">Brumas y fragancias botánicas para renovar cada ambiente y acompañar tus rituales cotidianos.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Kits de creación</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">Colecciones</span>
+                <p class="pie__popover-titulo">Kits de creación</p>
+                <p class="pie__popover-texto">Materiales, recipientes e instrucciones para crear tu propia vela artesanal en casa, incluso si es tu primera vez.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Ediciones limitadas</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">Colecciones</span>
+                <p class="pie__popover-titulo">Ediciones limitadas</p>
+                <p class="pie__popover-texto">Series de temporada producidas en cantidades pequeñas, con combinaciones aromáticas y recipientes únicos.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+          </div>
         </div>
 
         <div class="pie__grupo">
           <h3 class="pie__titulo">Ayuda</h3>
-          <ul class="pie__lista">
-            <li class="pie__item"><a href="#ayuda-envios" class="pie__enlace">Envíos y devoluciones</a></li>
-            <li class="pie__item"><a href="#ayuda-faq" class="pie__enlace">Preguntas frecuentes</a></li>
-            <li class="pie__item"><a href="#ayuda-cuidados" class="pie__enlace">Cuidados de tu vela</a></li>
-            <li class="pie__item"><a href="#ayuda-contacto" class="pie__enlace">Contacto</a></li>
-          </ul>
+          <div class="pie__lista">
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Envíos y devoluciones</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">Ayuda</span>
+                <p class="pie__popover-titulo">Envíos y devoluciones</p>
+                <p class="pie__popover-texto">Hacemos envíos a todo el país. El envío es gratis desde $ 100.000 y podés solicitar cambios dentro de los 30 días.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Preguntas frecuentes</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">Ayuda</span>
+                <p class="pie__popover-titulo">Preguntas frecuentes</p>
+                <p class="pie__popover-texto">Encontrá respuestas sobre medios de pago, tiempos de preparación, duración de las velas y seguimiento de pedidos.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Cuidados de tu vela</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">Ayuda</span>
+                <p class="pie__popover-titulo">Cuidados de tu vela</p>
+                <p class="pie__popover-texto">Cortá la mecha a 5 mm antes de cada uso y dejá que la cera se derrita hasta los bordes para lograr una combustión pareja.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Contacto</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">Ayuda</span>
+                <p class="pie__popover-titulo">Contacto</p>
+                <p class="pie__popover-texto">Escribinos por consultas sobre productos o pedidos. Respondemos de lunes a viernes, de 9 a 18 h.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+          </div>
         </div>
 
         <div class="pie__grupo">
           <h3 class="pie__titulo">La marca</h3>
-          <ul class="pie__lista">
-            <li class="pie__item"><a href="#nuestra-esencia" class="pie__enlace">Nuestra historia</a></li>
-            <li class="pie__item"><a href="#nuestra-esencia" class="pie__enlace">El taller</a></li>
-            <li class="pie__item"><a href="#nuestra-esencia" class="pie__enlace">Ingredientes</a></li>
-            <li class="pie__item"><a href="#nuestra-esencia" class="pie__enlace">Puntos de venta</a></li>
-          </ul>
+          <div class="pie__lista">
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Nuestra historia</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">La marca</span>
+                <p class="pie__popover-titulo">Nuestra historia</p>
+                <p class="pie__popover-texto">AURA DECO nació en Argentina para transformar gestos simples en momentos de pausa, belleza y conexión con el hogar.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">El taller</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">La marca</span>
+                <p class="pie__popover-titulo">El taller</p>
+                <p class="pie__popover-texto">Cada pieza se prepara, vierte y termina a mano en nuestro taller, respetando los tiempos de cada material.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Ingredientes</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">La marca</span>
+                <p class="pie__popover-titulo">Ingredientes</p>
+                <p class="pie__popover-texto">Trabajamos con cera vegetal, mechas sin plomo y fragancias seleccionadas, sin ftalatos ni ingredientes de origen animal.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+            <details class="pie__desplegable">
+              <summary class="pie__enlace">Puntos de venta</summary>
+              <div class="pie__popover">
+                <span class="pie__popover-categoria">La marca</span>
+                <p class="pie__popover-titulo">Puntos de venta</p>
+                <p class="pie__popover-texto">Conocé nuestros espacios seleccionados y tiendas asociadas en Argentina donde podés descubrir los aromas en persona.</p>
+                <p class="pie__popover-cierre">Volvé a hacer clic para cerrar</p>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
 
       <div class="pie__base">
-        <p class="pie__copyright">© 2026 AURA DECO. Todos los derechos reservados.</p>
-        <p class="pie__legales">
-          <a href="#privacidad">Privacidad</a> · <a href="#cookies">Cookies</a> · <a href="#terminos">Términos</a>
-        </p>
+        <span>© 2026 AURA DECO. Todos los derechos reservados.</span>
+        <span>Privacidad · Cookies · Términos</span>
       </div>
     </div>
   </footer>
 
-  <!-- Botón flotante de contacto rápido / WhatsApp -->
-  <a href="https://wa.me/5491100000000" class="boton-flotante" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path>
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/5491100000000" class="boton-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp" title="Abrir WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4.1Z"></path>
+      <path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.5l.8 2c.1.3 0 .5-.2.7l-.6.7c-.2.2-.1.4 0 .6.7 1.2 1.7 2.2 3 2.8.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l2 .9c.3.1.5.3.5.5 0 .3-.2 1.4-.9 2-.6.5-1.4.8-2.3.6-1.1-.2-2.6-.7-4.4-2.3-1.5-1.3-2.5-3-2.8-4.1-.3-1.2.1-2.4.9-3.1Z"></path>
     </svg>
   </a>
 
