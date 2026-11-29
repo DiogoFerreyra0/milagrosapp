@@ -3,19 +3,26 @@ document.addEventListener('DOMContentLoaded', () => {
      CONFIGURACIÓN Y ESTADO GLOBAL
      ======================================================================== */
   const ENVIO_GRATIS_MINIMO = 100000;
-  const CLAVE_STORAGE = 'auradeco_bolsa_v1';
-  const TELEFONO_WHATSAPP = '5491100000000'; // Reemplazar por el número real
+  const CLAVE_STORAGE_BOLSA = 'auradeco_bolsa_v1';
+  const CLAVE_STORAGE_FAVORITOS = 'auradeco_favoritos_v1';
+  const CLAVE_STORAGE_BOLETIN = 'auradeco_boletin_v1';
+  const TELEFONO_WHATSAPP = '5491137568603'; // Reemplazar por el número real
+  const ENDPOINT_BOLETIN = ''; // Cuando subas el PHP a Hostinger, ej: 'api/suscribir.php'
 
-  let bolsa = cargarBolsa();
+  let bolsa = leerStorage(CLAVE_STORAGE_BOLSA, []);
+  let favoritos = leerStorage(CLAVE_STORAGE_FAVORITOS, []);
   let categoriaActiva = 'todos';
   let textoBusqueda = '';
+  let timerAviso = null;
 
   /* ========================================================================
      REFERENCIAS AL DOM
      ======================================================================== */
-  // Menú móvil
+  // Menú móvil y accesos rápidos a categorías
   const btnMenu = document.querySelector('.cabecera__boton-menu');
   const navPrincipal = document.getElementById('navegacion-principal');
+  const enlacesCategoriaNav = document.querySelectorAll('[data-ir-categoria]');
+  const tarjetasRituales = document.querySelectorAll('[data-ritual-categoria]');
 
   // Buscador
   const btnAbrirBuscador = document.getElementById('boton-abrir-buscador');
@@ -25,9 +32,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnLimpiarBusqueda = document.getElementById('boton-limpiar-busqueda');
 
   // Catálogo y filtros (conectado a tu panel administrativo)
+  const seccionCatalogo = document.getElementById('catalogo');
   const contenedorProductos = document.getElementById('contenedor-productos');
   const mensajeVacioCatalogo = document.getElementById('mensaje-vacio-catalogo');
   const botonesFiltro = document.querySelectorAll('.filtros__boton');
+
+  // Calificaciones / Reseñas
+  const botonesFiltroEstrellas = document.querySelectorAll('.calificaciones__filtro');
+  const tarjetasResenas = document.querySelectorAll('.resena');
+
+  // Boletín (Círculo Botánico)
+  const formBoletin = document.getElementById('formulario-boletin');
+  const inputEmailBoletin = document.getElementById('email-boletin');
+
+  // Pie de página (<details>)
+  const desplegablesPie = document.querySelectorAll('.pie__desplegable');
 
   // Cajón lateral "Tu bolsa"
   const btnAbrirBolsa = document.getElementById('boton-abrir-bolsa');
@@ -47,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnFinalizarPedido = document.getElementById('boton-finalizar-pedido');
 
   /* ========================================================================
-     UTILIDADES
+     UTILIDADES Y NOTIFICACIONES (TOAST)
      ======================================================================== */
   function formatearMoneda(valor) {
     return '$ ' + Number(valor || 0).toLocaleString('es-AR', {
@@ -56,26 +75,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function cargarBolsa() {
+  function leerStorage(clave, valorPorDefecto) {
     try {
-      const guardado = localStorage.getItem(CLAVE_STORAGE);
-      return guardado ? JSON.parse(guardado) : [];
+      const guardado = localStorage.getItem(clave);
+      return guardado ? JSON.parse(guardado) : valorPorDefecto;
     } catch {
-      return [];
+      return valorPorDefecto;
     }
   }
 
-  function guardarBolsa() {
+  function guardarStorage(clave, valor) {
     try {
-      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(bolsa));
+      localStorage.setItem(clave, JSON.stringify(valor));
     } catch {
-      // Ignorar si el almacenamiento está restringido
+      // Ignorar si el navegador bloquea localStorage
     }
+  }
+
+  function mostrarAviso(texto) {
+    let aviso = document.getElementById('aviso-flotante');
+    if (!aviso) {
+      aviso = document.createElement('div');
+      aviso.id = 'aviso-flotante';
+      aviso.className = 'aviso-flotante';
+      aviso.setAttribute('role', 'status');
+      aviso.setAttribute('aria-live', 'polite');
+      document.body.appendChild(aviso);
+    }
+
+    aviso.textContent = texto;
+    aviso.classList.add('aviso-flotante--visible');
+
+    window.clearTimeout(timerAviso);
+    timerAviso = window.setTimeout(() => {
+      aviso.classList.remove('aviso-flotante--visible');
+    }, 2400);
   }
 
   /* ========================================================================
      1. MENÚ MÓVIL
      ======================================================================== */
+  function cerrarMenuMovil() {
+    if (!navPrincipal || !btnMenu) return;
+    navPrincipal.classList.remove('navegacion--abierta');
+    btnMenu.setAttribute('aria-expanded', 'false');
+  }
+
   if (btnMenu && navPrincipal) {
     btnMenu.addEventListener('click', () => {
       const abierto = navPrincipal.classList.toggle('navegacion--abierta');
@@ -84,15 +129,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
     navPrincipal.addEventListener('click', (e) => {
       if (e.target.closest('.navegacion__enlace')) {
-        navPrincipal.classList.remove('navegacion--abierta');
-        btnMenu.setAttribute('aria-expanded', 'false');
+        cerrarMenuMovil();
       }
     });
   }
 
   /* ========================================================================
-     2. BARRA DE BÚSQUEDA Y FILTRADO DE PRODUCTOS DEL PANEL
+     2. RITUALES, NAVEGACIÓN, BUSCADOR Y FILTROS DEL CATÁLOGO
      ======================================================================== */
+  function seleccionarCategoria(slug, hacerScroll = false) {
+    const slugNormalizado = (slug || 'todos').toLowerCase();
+    categoriaActiva = slugNormalizado;
+
+    botonesFiltro.forEach((boton) => {
+      const coincide = (boton.dataset.categoria || 'todos').toLowerCase() === slugNormalizado;
+      boton.classList.toggle('filtros__boton--activo', coincide);
+      boton.setAttribute('aria-selected', String(coincide));
+    });
+
+    aplicarFiltrosCatalogo();
+
+    if (hacerScroll && seccionCatalogo) {
+      seccionCatalogo.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // Conectar tarjetas de "Compra por ritual" con el catálogo
+  tarjetasRituales.forEach((tarjeta) => {
+    tarjeta.addEventListener('click', (e) => {
+      e.preventDefault();
+      seleccionarCategoria(tarjeta.dataset.ritualCategoria, true);
+    });
+  });
+
+  // Conectar enlaces "Velas" y "Aromas" del header
+  enlacesCategoriaNav.forEach((enlace) => {
+    enlace.addEventListener('click', (e) => {
+      e.preventDefault();
+      cerrarMenuMovil();
+      seleccionarCategoria(enlace.dataset.irCategoria, true);
+    });
+  });
+
   function toggleBuscador(forzarEstado) {
     if (!barraBusqueda || !btnAbrirBuscador) return;
     const mostrar = typeof forzarEstado === 'boolean' ? forzarEstado : barraBusqueda.hidden;
@@ -112,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (formBusqueda) {
     formBusqueda.addEventListener('submit', (e) => {
       e.preventDefault();
-      const seccionCatalogo = document.getElementById('catalogo');
       if (seccionCatalogo) {
         seccionCatalogo.scrollIntoView({ behavior: 'smooth' });
       }
@@ -141,23 +218,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   botonesFiltro.forEach((boton) => {
     boton.addEventListener('click', () => {
-      botonesFiltro.forEach((b) => {
-        b.classList.remove('filtros__boton--activo');
-        b.setAttribute('aria-selected', 'false');
-      });
-
-      boton.classList.add('filtros__boton--activo');
-      boton.setAttribute('aria-selected', 'true');
-      categoriaActiva = (boton.dataset.categoria || 'todos').toLowerCase();
-      aplicarFiltrosCatalogo();
+      seleccionarCategoria(boton.dataset.categoria || 'todos', false);
     });
   });
 
-  /**
-   * Filtra las tarjetas .producto-tarjeta inyectadas en #contenedor-productos.
-   * Tu panel administrativo solo necesita renderizar cada tarjeta con:
-   * data-categoria="velas" y data-busqueda="nombre aroma ingredientes..."
-   */
   function aplicarFiltrosCatalogo() {
     if (!contenedorProductos) return;
 
@@ -179,18 +243,164 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (mensajeVacioCatalogo) {
-      mensajeVacioCatalogo.style.display = visibles === 0 ? 'block' : 'none';
+      if (visibles === 0) {
+        mensajeVacioCatalogo.textContent =
+          categoriaActiva === 'sahumerios' && !textoBusqueda
+            ? 'Sahumerios: próximamente vas a encontrar nuevos ingresos en esta colección.'
+            : 'No encontramos aromas con esa búsqueda.';
+        mensajeVacioCatalogo.style.display = 'block';
+      } else {
+        mensajeVacioCatalogo.style.display = 'none';
+      }
     }
   }
 
-  // Observa cuando tu panel admin inyecta productos por fetch/AJAX para filtrarlos automáticamente
+  /* ========================================================================
+     3. FAVORITOS (PERSISTENTES Y COMPATIBLES CON INYECCIÓN DINÁMICA)
+     ======================================================================== */
+  function obtenerIdProductoDesdeFavorito(botonFav) {
+    if (botonFav.dataset.id) return String(botonFav.dataset.id);
+    const tarjeta = botonFav.closest('.producto-tarjeta');
+    if (tarjeta?.dataset.id) return String(tarjeta.dataset.id);
+    const btnAgregar = tarjeta?.querySelector('[data-agregar-bolsa]');
+    if (btnAgregar?.dataset.id) return String(btnAgregar.dataset.id);
+    return null;
+  }
+
+  function sincronizarFavoritosEnDOM() {
+    const botonesFav = document.querySelectorAll('.producto-tarjeta__favorito');
+    botonesFav.forEach((boton) => {
+      const id = obtenerIdProductoDesdeFavorito(boton);
+      const esFavorito = Boolean(id && favoritos.includes(id));
+
+      boton.classList.toggle('producto-tarjeta__favorito--activo', esFavorito);
+      boton.setAttribute('aria-pressed', String(esFavorito));
+      boton.setAttribute(
+        'aria-label',
+        esFavorito ? 'Quitar de favoritos' : 'Agregar a favoritos'
+      );
+    });
+  }
+
+  function alternarFavorito(id) {
+    const idStr = String(id);
+    const yaExiste = favoritos.includes(idStr);
+
+    if (yaExiste) {
+      favoritos = favoritos.filter((item) => item !== idStr);
+      mostrarAviso('Quitado de favoritos');
+    } else {
+      favoritos.push(idStr);
+      mostrarAviso('Guardado en favoritos');
+    }
+
+    guardarStorage(CLAVE_STORAGE_FAVORITOS, favoritos);
+    sincronizarFavoritosEnDOM();
+  }
+
+  document.addEventListener('click', (e) => {
+    const botonFav = e.target.closest('.producto-tarjeta__favorito');
+    if (!botonFav) return;
+
+    const id = obtenerIdProductoDesdeFavorito(botonFav);
+    if (!id) return;
+    alternarFavorito(id);
+  });
+
+  // Observa cuando el panel admin inyecta productos para aplicar filtros y corazones guardados
   if (contenedorProductos) {
-    const observador = new MutationObserver(() => aplicarFiltrosCatalogo());
+    const observador = new MutationObserver(() => {
+      aplicarFiltrosCatalogo();
+      sincronizarFavoritosEnDOM();
+    });
     observador.observe(contenedorProductos, { childList: true });
   }
 
   /* ========================================================================
-     3. CAJÓN LATERAL "TU BOLSA" Y ENVÍO GRATIS ($ 100.000)
+     4. RESEÑAS / CALIFICACIONES POR ESTRELLAS
+     ======================================================================== */
+  botonesFiltroEstrellas.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const filtro = boton.dataset.filtroEstrellas || 'todas';
+
+      botonesFiltroEstrellas.forEach((b) => {
+        const activo = b === boton;
+        b.classList.toggle('calificaciones__filtro--activo', activo);
+        b.setAttribute('aria-pressed', String(activo));
+      });
+
+      tarjetasResenas.forEach((resena) => {
+        const estrellas = resena.dataset.estrellas || '';
+        resena.hidden = filtro !== 'todas' && estrellas !== filtro;
+      });
+    });
+  });
+
+  /* ========================================================================
+     5. BOLETÍN (CÍRCULO BOTÁNICO)
+     ======================================================================== */
+  if (formBoletin && inputEmailBoletin) {
+    formBoletin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = inputEmailBoletin.value.trim().toLowerCase();
+      if (!email) return;
+
+      const botonEnviar = formBoletin.querySelector('button[type="submit"]');
+      if (botonEnviar) botonEnviar.disabled = true;
+
+      try {
+        if (ENDPOINT_BOLETIN) {
+          const respuesta = await fetch(ENDPOINT_BOLETIN, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+          });
+          if (!respuesta.ok) throw new Error('Error al registrar suscripción');
+        } else {
+          // Respaldo local mientras conectás la base de datos en Hostinger
+          const suscriptores = leerStorage(CLAVE_STORAGE_BOLETIN, []);
+          const yaSuscripto = suscriptores.some((s) => s.email === email);
+          if (!yaSuscripto) {
+            suscriptores.push({
+              email,
+              fecha: new Date().toLocaleString('es-AR')
+            });
+            guardarStorage(CLAVE_STORAGE_BOLETIN, suscriptores);
+          }
+        }
+
+        formBoletin.reset();
+        mostrarAviso('Gracias por unirte al Círculo Botánico');
+      } catch {
+        mostrarAviso('No pudimos registrar tu email. Intentá nuevamente.');
+      } finally {
+        if (botonEnviar) botonEnviar.disabled = false;
+      }
+    });
+  }
+
+  /* ========================================================================
+     6. DESPLEGABLES DEL PIE DE PÁGINA (<details>)
+     ======================================================================== */
+  desplegablesPie.forEach((actual) => {
+    actual.addEventListener('toggle', () => {
+      if (!actual.open) return;
+      desplegablesPie.forEach((otro) => {
+        if (otro !== actual) otro.open = false;
+      });
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.pie__desplegable')) return;
+    desplegablesPie.forEach((item) => {
+      item.open = false;
+    });
+  });
+
+  /* ========================================================================
+     7. CAJÓN LATERAL "TU BOLSA" Y ENVÍO GRATIS ($ 100.000)
      ======================================================================== */
   function abrirBolsa() {
     if (!cajonBolsa || !fondoBolsa) return;
@@ -215,13 +425,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnAbrirBolsa) btnAbrirBolsa.addEventListener('click', abrirBolsa);
   if (btnCerrarBolsa) btnCerrarBolsa.addEventListener('click', cerrarBolsa);
   if (fondoBolsa) fondoBolsa.addEventListener('click', cerrarBolsa);
-  if (btnDescubrirAromas) btnDescubrirAromas.addEventListener('click', cerrarBolsa);
+  if (btnDescubrirAromas) {
+    btnDescubrirAromas.addEventListener('click', () => {
+      cerrarBolsa();
+      seleccionarCategoria('todos', true);
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (cajonBolsa && !cajonBolsa.hidden) cerrarBolsa();
-      if (barraBusqueda && !barraBusqueda.hidden) toggleBuscador(false);
-    }
+    if (e.key !== 'Escape') return;
+    if (cajonBolsa && !cajonBolsa.hidden) cerrarBolsa();
+    if (barraBusqueda && !barraBusqueda.hidden) toggleBuscador(false);
+    cerrarMenuMovil();
+    desplegablesPie.forEach((item) => {
+      item.open = false;
+    });
   });
 
   function agregarProductoABolsa(producto) {
@@ -241,8 +459,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    guardarBolsa();
+    guardarStorage(CLAVE_STORAGE_BOLSA, bolsa);
     renderizarBolsa();
+    mostrarAviso(`${producto.nombre || 'Producto'} se añadió a tu bolsa`);
     abrirBolsa();
   }
 
@@ -255,13 +474,13 @@ document.addEventListener('DOMContentLoaded', () => {
       bolsa.splice(indice, 1);
     }
 
-    guardarBolsa();
+    guardarStorage(CLAVE_STORAGE_BOLSA, bolsa);
     renderizarBolsa();
   }
 
   function eliminarDeBolsa(id) {
     bolsa = bolsa.filter((item) => String(item.id) !== String(id));
-    guardarBolsa();
+    guardarStorage(CLAVE_STORAGE_BOLSA, bolsa);
     renderizarBolsa();
   }
 
@@ -269,8 +488,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalUnidades = bolsa.reduce((acc, item) => acc + item.cantidad, 0);
     const subtotal = bolsa.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
 
-    // Actualizar contadores
-    if (contadorCabecera) contadorCabecera.textContent = totalUnidades;
+    if (contadorCabecera) {
+      contadorCabecera.textContent = totalUnidades;
+      contadorCabecera.hidden = totalUnidades === 0;
+    }
     if (btnAbrirBolsa) {
       btnAbrirBolsa.setAttribute(
         'aria-label',
@@ -281,21 +502,19 @@ document.addEventListener('DOMContentLoaded', () => {
       textoCantidadBolsa.textContent = `${totalUnidades} ${totalUnidades === 1 ? 'producto' : 'productos'}`;
     }
 
-    // Actualizar barra de envío gratis
     const porcentaje = Math.min(100, Math.round((subtotal / ENVIO_GRATIS_MINIMO) * 100));
     if (barraProgresoEnvio) barraProgresoEnvio.setAttribute('aria-valuenow', String(porcentaje));
     if (rellenoProgresoEnvio) rellenoProgresoEnvio.style.width = `${porcentaje}%`;
 
     if (mensajeEnvioGratis) {
       if (subtotal >= ENVIO_GRATIS_MINIMO) {
-        mensajeEnvioGratis.textContent = '¡Tenés envío gratis en tu pedido!';
+        mensajeEnvioGratis.textContent = 'Tu envío es gratis';
       } else {
         const faltante = ENVIO_GRATIS_MINIMO - subtotal;
         mensajeEnvioGratis.textContent = `Te faltan ${formatearMoneda(faltante)} para tener envío gratis`;
       }
     }
 
-    // Alternar estado vacío vs lista de productos
     if (bolsa.length === 0) {
       if (bolsaVacia) bolsaVacia.hidden = false;
       if (listaBolsa) {
@@ -339,7 +558,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Controles de cantidad y eliminación dentro de la bolsa
   if (listaBolsa) {
     listaBolsa.addEventListener('click', (e) => {
       const boton = e.target.closest('[data-accion]');
@@ -356,7 +574,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Delegación global: cualquier botón con [data-agregar-bolsa] agrega el producto
   document.addEventListener('click', (e) => {
     const btnAgregar = e.target.closest('[data-agregar-bolsa]');
     if (!btnAgregar) return;
@@ -370,7 +587,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Enviar pedido armado por WhatsApp al finalizar compra
   if (btnFinalizarPedido) {
     btnFinalizarPedido.addEventListener('click', () => {
       if (bolsa.length === 0) return;
@@ -388,7 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '',
         ...lineas,
         '',
-        `Subtotal: ${formatearMoneda(total)} (${envioTexto})`
+        `Total: ${formatearMoneda(total)} (${envioTexto})`
       ].join('\n');
 
       window.open(
@@ -399,15 +615,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Inicializar estado al cargar
+  /* ========================================================================
+     INICIALIZACIÓN Y API PARA EL PANEL ADMINISTRATIVO
+     ======================================================================== */
   renderizarBolsa();
   aplicarFiltrosCatalogo();
+  sincronizarFavoritosEnDOM();
 
-  // API pública por si el script de tu panel admin quiere llamar funciones directo
   window.AuraDecoTienda = {
     agregarProducto: agregarProductoABolsa,
     abrirBolsa,
     cerrarBolsa,
-    refrescarFiltros: aplicarFiltrosCatalogo
+    seleccionarCategoria,
+    refrescarFiltros: aplicarFiltrosCatalogo,
+    sincronizarFavoritos: sincronizarFavoritosEnDOM,
+    mostrarAviso
   };
 });

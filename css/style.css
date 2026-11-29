@@ -2001,3 +2001,37 @@ ol {
     display: none;
   }
 }
+
+/* ==========================================================================
+   ESTADO DE FAVORITO ACTIVO Y AVISO FLOTANTE (TOAST)
+   ========================================================================== */
+.producto-tarjeta__favorito--activo {
+  color: #b85e45;
+}
+
+.producto-tarjeta__favorito--activo svg {
+  fill: currentColor;
+}
+
+.aviso-flotante {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 220;
+  transform: translate(-50%, 1.5rem);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  background-color: var(--color-texto);
+  color: var(--color-superficie);
+  padding: 0.75rem 1.25rem;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.18);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.aviso-flotante--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
