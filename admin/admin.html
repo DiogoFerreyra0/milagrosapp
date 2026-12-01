@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administración | AURA DECO</title>
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="panel.css">
 </head>
 <body class="pagina pagina--admin">
@@ -13,7 +15,7 @@
   <header class="barra-admin">
     <div class="barra-admin__contenedor">
       <div class="barra-admin__izquierda">
-        <a href="index.html" class="barra-admin__marca">
+        <a href="admin.html" class="barra-admin__marca">
           <span class="barra-admin__isotipo" aria-hidden="true"></span>
           <span class="barra-admin__nombre">AURA DECO</span>
         </a>
@@ -31,16 +33,151 @@
   <main class="admin-principal">
     <div class="admin-principal__contenedor">
 
-      <!-- SECCIÓN 1: GESTIÓN DE CATÁLOGO -->
+      <!-- SECCIÓN 1: TEXTOS DE SECCIONES (COMPRA POR RITUAL Y CATÁLOGO) -->
+      <section class="bloque-admin" aria-labelledby="titulo-gestion-secciones">
+        <header class="bloque-admin__cabecera">
+          <div class="bloque-admin__titulos">
+            <h1 id="titulo-gestion-secciones" class="bloque-admin__titulo">Textos de Secciones</h1>
+            <p class="bloque-admin__subtitulo">Editá los encabezados y bajadas de "Compra por ritual" y "Catálogo" sin tocar código.</p>
+          </div>
+        </header>
+
+        <form class="editor-secciones" id="formulario-secciones" action="#" method="post">
+          <div class="editor-secciones__grilla">
+            <!-- Bloque Compra por ritual -->
+            <fieldset class="editor-secciones__tarjeta">
+              <legend class="editor-secciones__leyenda">Sección: Compra por ritual</legend>
+
+              <div class="campo-grupo">
+                <label for="sec-ritual-eyebrow" class="campo-grupo__etiqueta">Etiqueta superior</label>
+                <input
+                  type="text"
+                  id="sec-ritual-eyebrow"
+                  name="ritual_eyebrow"
+                  class="campo-formulario"
+                  value="ENCUENTRA TU MOMENTO"
+                  required
+                >
+              </div>
+
+              <div class="campo-grupo">
+                <label for="sec-ritual-titulo" class="campo-grupo__etiqueta">Título principal</label>
+                <input
+                  type="text"
+                  id="sec-ritual-titulo"
+                  name="ritual_titulo"
+                  class="campo-formulario"
+                  value="Compra por ritual"
+                  required
+                >
+              </div>
+
+              <div class="campo-grupo">
+                <label for="sec-ritual-bajada" class="campo-grupo__etiqueta">Descripción</label>
+                <textarea
+                  id="sec-ritual-bajada"
+                  name="ritual_bajada"
+                  class="campo-formulario campo-formulario--area-chica"
+                  rows="2"
+                  required
+                >Cada aroma nace para acompañar una pausa distinta. Elegí cómo querés sentir tu espacio.</textarea>
+              </div>
+            </fieldset>
+
+            <!-- Bloque Catálogo -->
+            <fieldset class="editor-secciones__tarjeta">
+              <legend class="editor-secciones__leyenda">Sección: Catálogo</legend>
+
+              <div class="campo-grupo">
+                <label for="sec-catalogo-eyebrow" class="campo-grupo__etiqueta">Etiqueta superior</label>
+                <input
+                  type="text"
+                  id="sec-catalogo-eyebrow"
+                  name="catalogo_eyebrow"
+                  class="campo-formulario"
+                  value="CATÁLOGO AURA DECO"
+                  required
+                >
+              </div>
+
+              <div class="campo-grupo">
+                <label for="sec-catalogo-titulo" class="campo-grupo__etiqueta">Título principal</label>
+                <input
+                  type="text"
+                  id="sec-catalogo-titulo"
+                  name="catalogo_titulo"
+                  class="campo-formulario"
+                  value="Todo para crear y habitar despacio"
+                  required
+                >
+              </div>
+
+              <div class="campo-grupo">
+                <label for="sec-catalogo-bajada" class="campo-grupo__etiqueta">Descripción</label>
+                <textarea
+                  id="sec-catalogo-bajada"
+                  name="catalogo_bajada"
+                  class="campo-formulario campo-formulario--area-chica"
+                  rows="2"
+                  required
+                >Velas, aromas e insumos seleccionados para tus creaciones artesanales.</textarea>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="editor-secciones__pie">
+            <span class="editor-secciones__estado" id="estado-guardado-secciones" role="status"></span>
+            <button type="submit" class="boton-admin boton-admin--primario" id="boton-guardar-secciones">
+              Guardar textos de secciones
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SECCIÓN 2: CATEGORÍAS Y TARJETAS DE "COMPRA POR RITUAL" -->
+      <section class="bloque-admin" aria-labelledby="titulo-gestion-categorias">
+        <header class="bloque-admin__cabecera">
+          <div class="bloque-admin__titulos">
+            <h2 id="titulo-gestion-categorias" class="bloque-admin__titulo">Categorías y Compra por Ritual</h2>
+            <p class="bloque-admin__subtitulo">Creá las categorías del catálogo y elegí cuáles se muestran como tarjeta con foto en "Compra por ritual".</p>
+          </div>
+
+          <div class="bloque-admin__acciones">
+            <button type="button" class="boton-admin boton-admin--dorado" id="boton-nueva-categoria">
+              + Nueva Categoría
+            </button>
+          </div>
+        </header>
+
+        <div class="tabla-caja">
+          <table class="tabla-catalogo" aria-label="Tabla de categorías y rituales">
+            <thead>
+              <tr>
+                <th class="tabla-catalogo__th tabla-catalogo__th--num">Orden</th>
+                <th class="tabla-catalogo__th">Portada</th>
+                <th class="tabla-catalogo__th">Categoría (Filtro)</th>
+                <th class="tabla-catalogo__th">Tarjeta en "Compra por ritual"</th>
+                <th class="tabla-catalogo__th">Visible en Ritual</th>
+                <th class="tabla-catalogo__th">Estado</th>
+                <th class="tabla-catalogo__th tabla-catalogo__th--derecha">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-categorias-admin" data-origen="panel-admin"></tbody>
+          </table>
+          <p class="tabla-caja__vacio" id="mensaje-sin-categorias">Todavía no hay categorías cargadas.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: GESTIÓN DE CATÁLOGO (PRODUCTOS) -->
       <section class="bloque-admin" aria-labelledby="titulo-gestion-catalogo">
         <header class="bloque-admin__cabecera">
           <div class="bloque-admin__titulos">
-            <h1 id="titulo-gestion-catalogo" class="bloque-admin__titulo">Gestión de Catálogo</h1>
+            <h2 id="titulo-gestion-catalogo" class="bloque-admin__titulo">Gestión de Catálogo</h2>
             <p class="bloque-admin__subtitulo">Creá o editá productos, descripciones, precios, etiquetas, stock y fotos.</p>
           </div>
 
           <div class="bloque-admin__acciones">
-            <label for="buscador-catalogo-admin" class="buscador__etiqueta">Buscar por título o SKU</label>
+            <label for="buscador-catalogo-admin" class="sr-only">Buscar por título o SKU</label>
             <input
               type="search"
               id="buscador-catalogo-admin"
@@ -73,7 +210,7 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 2: SUSCRIPTORES DEL NEWSLETTER -->
+      <!-- SECCIÓN 4: SUSCRIPTORES DEL NEWSLETTER -->
       <section class="bloque-admin" aria-labelledby="titulo-suscriptores-admin">
         <header class="bloque-admin__cabecera">
           <div class="bloque-admin__titulos">
@@ -113,7 +250,164 @@
     </div>
   </main>
 
-  <!-- MODAL CREAR / EDITAR PRODUCTO (Estilo 2 columnas como tu referencia) -->
+  <!-- ========================================================================
+       MODAL 1: CREAR / EDITAR CATEGORÍA Y TARJETA DE RITUAL
+       ======================================================================== -->
+  <div class="modal-fondo" id="modal-fondo-categoria" hidden></div>
+
+  <section
+    class="modal-producto"
+    id="modal-categoria"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-categoria"
+    hidden
+  >
+    <header class="modal-producto__cabecera">
+      <div>
+        <p class="eyebrow">Categorías y Rituales</p>
+        <h2 id="titulo-modal-categoria" class="modal-producto__titulo">Nueva categoría</h2>
+      </div>
+      <button type="button" class="modal-producto__cerrar" id="boton-cerrar-modal-categoria" aria-label="Cerrar ventana">×</button>
+    </header>
+
+    <form class="modal-producto__formulario" id="formulario-categoria" action="#" method="post" enctype="multipart/form-data">
+      <input type="hidden" id="campo-cat-id" name="id" value="">
+
+      <div class="modal-producto__cuerpo">
+        <!-- Columna izquierda -->
+        <div class="modal-producto__columna-principal">
+          <div class="campo-grupo">
+            <label for="campo-cat-nombre" class="campo-grupo__etiqueta">
+              Nombre en el filtro del catálogo <span class="campo-grupo__obligatorio">*</span>
+            </label>
+            <input
+              type="text"
+              id="campo-cat-nombre"
+              name="nombre"
+              class="campo-formulario"
+              placeholder="Ej: Velas, Aromas, Vidrio - Envases"
+              required
+            >
+            <p class="campo-grupo__ayuda">Es el texto que aparece en los botones de filtro debajo del título del catálogo.</p>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="casilla-admin">
+              <input type="checkbox" id="campo-cat-en-ritual" name="mostrar_en_ritual" value="1" checked>
+              <span class="casilla-admin__texto">Mostrar también como tarjeta en "Compra por ritual"</span>
+            </label>
+          </div>
+
+          <div class="bloque-ritual-campos" id="campos-ritual-extra">
+            <div class="campo-grupo">
+              <label for="campo-cat-ritual-titulo" class="campo-grupo__etiqueta">
+                Título de la tarjeta en "Compra por ritual"
+              </label>
+              <input
+                type="text"
+                id="campo-cat-ritual-titulo"
+                name="titulo_ritual"
+                class="campo-formulario"
+                placeholder="Ej: Velas de autor"
+              >
+              <p class="campo-grupo__ayuda">Si queda vacío, se usa el nombre de la categoría.</p>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="campo-cat-ritual-subtitulo" class="campo-grupo__etiqueta">
+                Subtítulo de la tarjeta
+              </label>
+              <input
+                type="text"
+                id="campo-cat-ritual-subtitulo"
+                name="subtitulo_ritual"
+                class="campo-formulario"
+                placeholder="Ej: Cera vegetal y mechas de algodón"
+              >
+            </div>
+
+            <div class="campo-grupo">
+              <label for="campo-cat-imagen" class="campo-grupo__etiqueta">Imagen de portada de la tarjeta</label>
+              <div class="selector-archivo" id="selector-archivo-categoria">
+                <input
+                  type="file"
+                  id="campo-cat-imagen"
+                  name="imagen_ritual"
+                  class="selector-archivo__input"
+                  accept="image/jpeg,image/png,image/webp"
+                >
+
+                <div class="selector-archivo__vacio" id="cat-archivo-vacio">
+                  <span class="selector-archivo__texto">Seleccioná o arrastrá una foto de portada (JPG, PNG o WEBP)</span>
+                </div>
+
+                <div class="selector-archivo__preview" id="cat-archivo-cargado" hidden>
+                  <img src="" alt="Vista previa de categoría" class="selector-archivo__miniatura" id="cat-imagen-preview">
+                  <div class="selector-archivo__datos">
+                    <strong class="selector-archivo__nombre" id="cat-nombre-archivo">portada.jpg</strong>
+                    <span class="selector-archivo__meta" id="cat-meta-archivo">Imagen seleccionada</span>
+                  </div>
+                  <div class="selector-archivo__botones">
+                    <button type="button" class="selector-archivo__btn" id="boton-cat-cambiar-imagen" aria-label="Cambiar imagen">✎</button>
+                    <button type="button" class="selector-archivo__btn" id="boton-cat-quitar-imagen" aria-label="Quitar imagen">×</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha -->
+        <aside class="modal-producto__columna-lateral">
+          <div class="campo-grupo">
+            <label for="campo-cat-slug" class="campo-grupo__etiqueta">
+              Identificador (slug) <span class="campo-grupo__obligatorio">*</span>
+            </label>
+            <input
+              type="text"
+              id="campo-cat-slug"
+              name="slug"
+              class="campo-formulario"
+              placeholder="velas"
+              required
+            >
+            <p class="campo-grupo__ayuda">Se genera solo al escribir el nombre (sin espacios ni acentos).</p>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="campo-cat-orden" class="campo-grupo__etiqueta">Orden de aparición</label>
+            <input
+              type="number"
+              id="campo-cat-orden"
+              name="orden"
+              class="campo-formulario"
+              min="1"
+              step="1"
+              value="1"
+            >
+            <p class="campo-grupo__ayuda">Número más bajo aparece primero en filtros y tarjetas.</p>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="casilla-admin">
+              <input type="checkbox" id="campo-cat-activa" name="activo" value="1" checked>
+              <span class="casilla-admin__texto">Categoría activa en la tienda</span>
+            </label>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="modal-producto__pie">
+        <button type="button" class="boton-admin boton-admin--neutro" id="boton-cancelar-modal-categoria">Cancelar</button>
+        <button type="submit" class="boton-admin boton-admin--primario" id="boton-guardar-categoria">Guardar categoría</button>
+      </footer>
+    </form>
+  </section>
+
+  <!-- ========================================================================
+       MODAL 2: CREAR / EDITAR PRODUCTO
+       ======================================================================== -->
   <div class="modal-fondo" id="modal-fondo-producto" hidden></div>
 
   <section
@@ -187,7 +481,6 @@
               Imagen <span class="campo-grupo__obligatorio">*</span>
             </label>
 
-            <!-- Caja de archivo con vista previa -->
             <div class="selector-archivo" id="selector-archivo-producto">
               <input
                 type="file"
@@ -205,7 +498,7 @@
                 <img src="" alt="Vista previa del producto" class="selector-archivo__miniatura" id="imagen-preview-producto">
                 <div class="selector-archivo__datos">
                   <strong class="selector-archivo__nombre" id="nombre-archivo-producto">imagen.jpg</strong>
-                  <span class="selector-archivo__meta" id="meta-archivo-producto">1024x1024</span>
+                  <span class="selector-archivo__meta" id="meta-archivo-producto">Imagen seleccionada</span>
                 </div>
                 <div class="selector-archivo__botones">
                   <button type="button" class="selector-archivo__btn" id="boton-cambiar-imagen" aria-label="Cambiar imagen">✎</button>
@@ -249,16 +542,8 @@
             <label for="campo-categoria" class="campo-grupo__etiqueta">
               Categoría <span class="campo-grupo__obligatorio">*</span>
             </label>
-            <select id="campo-categoria" name="categoria_slug" class="campo-formulario" required>
-              <option value="velas">Velas</option>
-              <option value="aromas">Aromas</option>
-              <option value="materiales">Materiales</option>
-              <option value="insumos-velas">Insumos para velas</option>
-              <option value="vidrio-envases">Vidrio - Envases</option>
-              <option value="plastico-pet">Plástico - Envases PET</option>
-              <option value="jabones">Jabones</option>
-              <option value="sahumerios">Sahumerios</option>
-            </select>
+            <!-- Se llena dinámicamente desde la tabla de categorías -->
+            <select id="campo-categoria" name="categoria_id" class="campo-formulario" required></select>
           </div>
 
           <div class="campo-grupo">
@@ -306,5 +591,6 @@
     </form>
   </section>
 
+  <script src="panel.js" defer></script>
 </body>
 </html>

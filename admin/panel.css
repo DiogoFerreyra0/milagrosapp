@@ -1,10 +1,87 @@
 /* ==========================================================================
-   PANEL ADMINISTRATIVO AURA DECO (MOBILE-FIRST + BEM EN ESPAÑOL)
+   VARIABLES, RESET Y BASE DEL PANEL ADMINISTRATIVO AURA DECO
    ========================================================================== */
-.pagina--admin,
-.pagina--acceso {
+:root {
+  --color-fondo: #F4FBFE;
+  --color-fondo-franja: #E7F6FB;
+  --color-superficie: #FFFFFF;
+  --color-primario: #247DA0;
+  --color-primario-oscuro: #1B627E;
+  --color-acento-dorado: #8F6811;
+  --color-acento-dorado-oscuro: #74530C;
+  --color-acento-claro: #E1C66F;
+  --color-texto: #17324D;
+  --color-texto-suave: #526B78;
+  --color-texto-meta: #687F8B;
+  --color-borde: rgba(23, 50, 77, 0.14);
+  --color-peligro: #C83E37;
+  --color-exito-bg: #E3F6EC;
+  --color-exito-txt: #1A6340;
+
+  --fuente-serif: 'Cormorant Garamond', Georgia, serif;
+  --fuente-sans: 'Manrope', Arial, sans-serif;
+
+  --tamano-xs: 0.75rem;
+  --tamano-sm: 0.875rem;
+  --espacio-md: clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem);
+  --espacio-lg: clamp(3rem, 2rem + 3vw, 4.5rem);
+  --ancho-contenedor: 1240px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.pagina {
+  font-family: var(--fuente-sans);
   background-color: var(--color-fondo);
   color: var(--color-texto);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-acento-dorado);
+}
+
+.pagina--admin,
+.pagina--acceso {
   min-height: 100dvh;
 }
 
@@ -38,10 +115,28 @@
   gap: 0.65rem;
 }
 
+.marca__isotipo {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(143, 104, 17, 0.45);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.marca__isotipo::after {
+  content: "";
+  position: absolute;
+  inset: 0.4rem;
+  border: 1.4px solid var(--color-acento-dorado);
+  border-radius: 2px 10px 2px 10px;
+  transform: rotate(-20deg);
+}
+
 .acceso__titulo {
   font-family: var(--fuente-serif);
-  font-size: 2rem;
-  font-weight: 400;
+  font-size: 2.15rem;
+  font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--color-texto);
 }
@@ -64,6 +159,18 @@
   background-color: var(--color-fondo-franja);
   color: var(--color-texto);
   border-left: 3px solid var(--color-acento-dorado);
+}
+
+.acceso__alerta--exito {
+  background-color: var(--color-exito-bg);
+  color: var(--color-exito-txt);
+  border-left-color: var(--color-exito-txt);
+}
+
+.acceso__alerta--error {
+  background-color: #FDECEB;
+  color: var(--color-peligro);
+  border-left-color: var(--color-peligro);
 }
 
 .acceso__alerta[hidden] {
@@ -157,7 +264,7 @@
 
 .barra-admin__nombre {
   font-family: var(--fuente-serif);
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
 
@@ -198,7 +305,7 @@
 }
 
 /* ==========================================================================
-   3. BLOQUES PRINCIPALES Y TABLAS
+   3. BLOQUES PRINCIPALES, EDITOR DE SECCIONES Y TABLAS
    ========================================================================== */
 .admin-principal {
   padding-block: var(--espacio-md) var(--espacio-lg);
@@ -216,16 +323,16 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding-bottom: 1.25rem;
+  padding-bottom: 1.15rem;
   border-bottom: 1px solid var(--color-borde);
   margin-bottom: 1.35rem;
 }
 
 .bloque-admin__titulo {
   font-family: var(--fuente-serif);
-  font-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
-  font-weight: 400;
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 1.45rem + 1.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.05;
   color: var(--color-texto);
 }
 
@@ -254,6 +361,55 @@
 .bloque-admin__buscador:focus {
   outline: 2px solid var(--color-primario);
   outline-offset: -1px;
+}
+
+/* Editor de textos de secciones */
+.editor-secciones {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.35rem;
+  box-shadow: 0 6px 20px rgba(23, 50, 77, 0.04);
+}
+
+.editor-secciones__grilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.editor-secciones__tarjeta {
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background-color: var(--color-fondo);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.editor-secciones__leyenda {
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primario);
+  padding-inline: 0.45rem;
+}
+
+.editor-secciones__pie {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.editor-secciones__estado {
+  font-size: var(--tamano-xs);
+  font-weight: 700;
+  color: var(--color-exito-txt);
 }
 
 /* Botones del panel */
@@ -286,7 +442,7 @@
 }
 
 .boton-admin--dorado:hover {
-  background-color: #74530C;
+  background-color: var(--color-acento-dorado-oscuro);
 }
 
 .boton-admin--neutro {
@@ -297,6 +453,16 @@
 
 .boton-admin--neutro:hover {
   border-color: var(--color-texto);
+}
+
+.boton-admin--peligro {
+  background-color: var(--color-superficie);
+  border: 1px solid rgba(200, 62, 55, 0.35);
+  color: var(--color-peligro);
+}
+
+.boton-admin--peligro:hover {
+  background-color: #FDECEB;
 }
 
 .boton-admin--tabla {
@@ -331,7 +497,7 @@
 }
 
 .tabla-catalogo__th--num {
-  width: 3.5rem;
+  width: 4rem;
 }
 
 .tabla-catalogo__th--derecha {
@@ -357,6 +523,18 @@
   border: 1px solid var(--color-borde);
 }
 
+.tabla-catalogo__sin-foto {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 6px;
+  background-color: var(--color-fondo-franja);
+  border: 1px dashed var(--color-borde);
+  display: grid;
+  place-items: center;
+  font-size: 0.625rem;
+  color: var(--color-texto-meta);
+}
+
 .tabla-catalogo__titulo-prod {
   display: block;
   font-weight: 700;
@@ -368,7 +546,7 @@
   font-size: var(--tamano-xs);
   color: var(--color-texto-meta);
   margin-top: 0.15rem;
-  max-width: 28ch;
+  max-width: 30ch;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -384,6 +562,24 @@
   font-weight: 700;
 }
 
+.pildora-estado {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.pildora-estado--activa {
+  background-color: var(--color-exito-bg);
+  color: var(--color-exito-txt);
+}
+
+.pildora-estado--inactiva {
+  background-color: #EEF1F3;
+  color: var(--color-texto-meta);
+}
+
 .tabla-catalogo__acciones-celda {
   display: flex;
   justify-content: flex-end;
@@ -397,8 +593,12 @@
   color: var(--color-texto-meta);
 }
 
+.tabla-caja__vacio[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
-   4. MODAL CREAR / EDITAR PRODUCTO (2 COLUMNAS COMO TU CAPTURA)
+   4. MODALES (CATEGORÍA Y PRODUCTO EN 2 COLUMNAS)
    ========================================================================== */
 .modal-fondo {
   position: fixed;
@@ -407,7 +607,8 @@
   background-color: rgba(15, 23, 30, 0.52);
 }
 
-.modal-fondo[hidden] {
+.modal-fondo[hidden],
+.modal-producto[hidden] {
   display: none;
 }
 
@@ -427,10 +628,6 @@
   box-shadow: 0 24px 48px rgba(15, 23, 30, 0.22);
 }
 
-.modal-producto[hidden] {
-  display: none;
-}
-
 .modal-producto__cabecera {
   display: flex;
   align-items: center;
@@ -442,8 +639,8 @@
 
 .modal-producto__titulo {
   font-family: var(--fuente-serif);
-  font-size: 1.5rem;
-  font-weight: 400;
+  font-size: 1.75rem;
+  font-weight: 500;
   color: var(--color-texto);
 }
 
@@ -484,6 +681,20 @@
   gap: 1.15rem;
 }
 
+.bloque-ritual-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo);
+}
+
+.bloque-ritual-campos[hidden] {
+  display: none;
+}
+
 .campo-grupo {
   display: flex;
   flex-direction: column;
@@ -497,7 +708,7 @@
 }
 
 .campo-grupo__obligatorio {
-  color: #C83E37;
+  color: var(--color-peligro);
 }
 
 .campo-grupo__ayuda {
@@ -521,6 +732,11 @@
   resize: vertical;
 }
 
+.campo-formulario--area-chica {
+  min-height: 4rem;
+  resize: vertical;
+}
+
 .campo-formulario:focus {
   outline: 2px solid var(--color-primario);
   outline-offset: -1px;
@@ -531,7 +747,7 @@
   position: relative;
   border: 1px dashed rgba(23, 50, 77, 0.3);
   border-radius: 6px;
-  background-color: var(--color-fondo);
+  background-color: var(--color-superficie);
   padding: 0.75rem;
 }
 
@@ -649,6 +865,10 @@
 
   .bloque-admin__buscador {
     min-width: 16.5rem;
+  }
+
+  .editor-secciones__grilla {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .modal-producto__cuerpo {
