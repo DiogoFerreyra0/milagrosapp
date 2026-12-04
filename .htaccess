@@ -1,0 +1,14 @@
+# Forzar HTTPS cuando el certificado SSL esté activo en Hostinger
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Evitar que se liste el contenido de las carpetas
+Options -Indexes
+
+# Bloquear acceso directo desde el navegador a archivos SQL o logs
+<FilesMatch "\.(sql|log|bak|ini)$">
+  Require all denied
+</FilesMatch>
