@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const CLAVE_STORAGE_BOLETIN = 'auradeco_boletin_v1';
   const TELEFONO_WHATSAPP = '5491137568603';
   const ENDPOINT_BOLETIN = 'api/tienda.php?accion=suscribir';
+  const ENDPOINT_PEDIDOS = 'api/pedidos.php';
 
   let bolsa = leerStorage(CLAVE_STORAGE_BOLSA, []);
   let favoritos = leerStorage(CLAVE_STORAGE_FAVORITOS, []);
@@ -57,6 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const pieBolsa = document.getElementById('pie-bolsa');
   const subtotalBolsa = document.getElementById('subtotal-bolsa');
   const btnFinalizarPedido = document.getElementById('boton-finalizar-pedido');
+  const inputClienteNombre = document.getElementById('cliente-nombre');
+  const inputClienteTelefono = document.getElementById('cliente-telefono');
 
   /* ========================================================================
      UTILIDADES Y NOTIFICACIONES
@@ -120,12 +123,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function cerrarMenuMovil() {
     if (!navPrincipal || !btnMenu) return;
     navPrincipal.classList.remove('navegacion--abierta');
+    document.body.classList.remove('menu-abierto');
     btnMenu.setAttribute('aria-expanded', 'false');
   }
 
   if (btnMenu && navPrincipal) {
     btnMenu.addEventListener('click', () => {
       const abierto = navPrincipal.classList.toggle('navegacion--abierta');
+      document.body.classList.toggle('menu-abierto', abierto);
       btnMenu.setAttribute('aria-expanded', String(abierto));
     });
 
@@ -537,29 +542,78 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  btnFinalizarPedido?.addEventListener('click', () => {
+  btnFinalizarPedido?.addEventListener('click', async () => {
     if (bolsa.length === 0) return;
 
-    const lineas = bolsa.map(
-      (item) =>
-        `• ${item.cantidad}x ${item.nombre}${item.variante ? ` (${item.variante})` : ''} — ${formatearMoneda(item.precio * item.cantidad)}`
-    );
-    const total = bolsa.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
-    const envioTexto = total >= ENVIO_GRATIS_MINIMO ? 'Envío gratis incluido' : 'Envío a coordinar';
+    const nombre = inputClienteNombre ? inputClienteNombre.value.trim() : '';
+    const telefono = inputClienteTelefono ? inputClienteTelefono.value.trim() : '';
 
-    const mensaje = [
-      'Hola AURA DECO! Quiero realizar el siguiente pedido:',
-      '',
-      ...lineas,
-      '',
-      `Total: ${formatearMoneda(total)} (${envioTexto})`
-    ].join('\n');
+    if (!nombre || !telefono) {
+      mostrarAviso('Completá tu nombre y teléfono para generar la orden');
+      (!nombre ? inputClienteNombre : inputClienteTelefono)?.focus();
+      return;
+    }
 
-    window.open(
-      `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
+    const htmlOriginal = btnFinalizarPedido.innerHTML;
+    btnFinalizarPedido.disabled = true;
+    btnFinalizarPedido.innerHTML = '<span>Generando orden...</span>';
+
+    try {
+      const respuesta = await fetch(ENDPOINT_PEDIDOS, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          cliente_nombre: nombre,
+          cliente_telefono: telefono,
+          items: bolsa.map((item) => ({
+            id: Number(item.id),
+            cantidad: Number(item.cantidad)
+          }))
+        })
+      });
+
+      const data = await respuesta.json();
+      if (!respuesta.ok || !data.ok) {
+        throw new Error(data.error || 'No se pudo registrar el pedido.');
+      }
+
+      const lineas = bolsa.map(
+        (item) =>
+          `• ${item.cantidad}x ${item.nombre}${item.variante ? ` (${item.variante})` : ''} — ${formatearMoneda(item.precio * item.cantidad)}`
+      );
+      const total = data.total ?? bolsa.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+      const envioTexto = Number(total) >= ENVIO_GRATIS_MINIMO ? 'Envío gratis incluido' : 'Envío a coordinar';
+
+      const mensaje = [
+        `Hola AURA DECO! Generé el pedido *${data.numero_orden}*:`,
+        '',
+        ...lineas,
+        '',
+        `*Total:* ${formatearMoneda(total)} (${envioTexto})`,
+        `*Nombre:* ${nombre}`,
+        `*Teléfono:* ${telefono}`,
+        'Quedo a la espera de los datos de transferencia para abonar.'
+      ].join('\n');
+
+      window.open(
+        `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+
+      bolsa = [];
+      guardarStorage(CLAVE_STORAGE_BOLSA, bolsa);
+      renderizarBolsa();
+      if (inputClienteNombre) inputClienteNombre.value = '';
+      if (inputClienteTelefono) inputClienteTelefono.value = '';
+      cerrarBolsa();
+      mostrarAviso(`Pedido ${data.numero_orden} registrado`);
+    } catch (error) {
+      mostrarAviso(error.message || 'Error al registrar el pedido');
+    } finally {
+      btnFinalizarPedido.disabled = false;
+      btnFinalizarPedido.innerHTML = htmlOriginal;
+    }
   });
 
   /* ========================================================================
