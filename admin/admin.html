@@ -210,6 +210,39 @@
         </div>
       </section>
 
+      <!-- SECCIÓN 3B: PEDIDOS Y CONFIRMACIÓN DE PAGO -->
+      <section class="bloque-admin" id="seccion-pedidos-admin" aria-labelledby="titulo-pedidos-admin">
+        <header class="bloque-admin__cabecera">
+          <div class="bloque-admin__titulos">
+            <h2 id="titulo-pedidos-admin" class="bloque-admin__titulo">Pedidos y Pagos</h2>
+            <p class="bloque-admin__subtitulo">Confirmá transferencias recibidas para descontar stock automáticamente.</p>
+          </div>
+
+          <div class="bloque-admin__acciones">
+            <button type="button" class="boton-admin boton-admin--neutro" id="boton-actualizar-pedidos">
+              Actualizar pedidos
+            </button>
+          </div>
+        </header>
+
+        <div class="tabla-caja">
+          <table class="tabla-catalogo" aria-label="Tabla de pedidos registrados">
+            <thead>
+              <tr>
+                <th class="tabla-catalogo__th">Orden / Fecha</th>
+                <th class="tabla-catalogo__th">Cliente</th>
+                <th class="tabla-catalogo__th">Detalle</th>
+                <th class="tabla-catalogo__th">Total</th>
+                <th class="tabla-catalogo__th">Estado</th>
+                <th class="tabla-catalogo__th tabla-catalogo__th--derecha">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-pedidos-body" data-origen="panel-admin"></tbody>
+          </table>
+          <p class="tabla-caja__vacio" id="mensaje-sin-pedidos">Todavía no hay pedidos registrados.</p>
+        </div>
+      </section>
+
       <!-- SECCIÓN 4: SUSCRIPTORES DEL NEWSLETTER -->
       <section class="bloque-admin" aria-labelledby="titulo-suscriptores-admin">
         <header class="bloque-admin__cabecera">
@@ -592,5 +625,98 @@
   </section>
 
   <script src="panel.js" defer></script>
+  <script>
+    (function () {
+      const tbody = document.getElementById('tabla-pedidos-body');
+      const mensajeVacio = document.getElementById('mensaje-sin-pedidos');
+      const btnActualizar = document.getElementById('boton-actualizar-pedidos');
+
+      function esc(v) {
+        return String(v ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function moneda(v) {
+        return '$ ' + Number(v || 0).toLocaleString('es-AR');
+      }
+
+      async function cargarPedidos() {
+        if (!tbody) return;
+        try {
+          const res = await fetch('../api/pedidos.php');
+          const data = await res.json();
+          if (!res.ok || !data.ok) return;
+
+          const pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
+          if (pedidos.length === 0) {
+            tbody.innerHTML = '';
+            if (mensajeVacio) mensajeVacio.style.display = 'block';
+            return;
+          }
+
+          if (mensajeVacio) mensajeVacio.style.display = 'none';
+          tbody.innerHTML = pedidos.map((p) => {
+            const detalle = (p.items || [])
+              .map((i) => `${esc(i.cantidad)}x ${esc(i.nombre)}`)
+              .join('<br>');
+
+            const acciones = p.estado === 'pendiente'
+              ? `<button type="button" class="boton-admin boton-admin--primario" data-pedido-id="${p.id}" data-accion="confirmar_pago">Confirmar pago</button>
+                 <button type="button" class="boton-admin boton-admin--neutro" data-pedido-id="${p.id}" data-accion="cancelar">Cancelar</button>`
+              : `<span>${Number(p.stock_descontado) === 1 ? 'Stock descontado' : '—'}</span>`;
+
+            return `
+              <tr>
+                <td><strong>${esc(p.numero_orden)}</strong><br><small>${esc(p.creado_en)}</small></td>
+                <td>${esc(p.cliente_nombre)}<br><small>${esc(p.cliente_telefono)}</small></td>
+                <td>${detalle}</td>
+                <td><strong>${moneda(p.total)}</strong></td>
+                <td><strong>${esc(String(p.estado || '').toUpperCase())}</strong></td>
+                <td class="tabla-catalogo__td--derecha">${acciones}</td>
+              </tr>
+            `;
+          }).join('');
+        } catch {
+          // Ignorar errores de red temporales
+        }
+      }
+
+      tbody?.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-pedido-id][data-accion]');
+        if (!btn) return;
+        const pedidoId = Number(btn.dataset.pedidoId);
+        const accion = btn.dataset.accion;
+
+        const msg = accion === 'confirmar_pago'
+          ? '¿Confirmar transferencia? Se marcará como abonado y se descontará el stock.'
+          : '¿Cancelar este pedido pendiente?';
+
+        if (!confirm(msg)) return;
+
+        btn.disabled = true;
+        try {
+          const res = await fetch('../api/pedidos.php', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pedido_id: pedidoId, accion })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            alert(data.error || 'No se pudo actualizar el pedido.');
+            return;
+          }
+          await cargarPedidos();
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      btnActualizar?.addEventListener('click', cargarPedidos);
+      document.addEventListener('DOMContentLoaded', cargarPedidos);
+    })();
+  </script>
 </body>
 </html>
