@@ -1,7 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  /* ========================================================================
-     CONFIGURACIÓN Y DATOS DE PAGO / ENVÍO (EDITAR CON DATOS DE LA CLIENTA)
-     ======================================================================== */
   const ENVIO_GRATIS_MINIMO = 100000;
   const CLAVE_STORAGE_BOLSA = 'auradeco_bolsa_v1';
   const CLAVE_STORAGE_FAVORITOS = 'auradeco_favoritos_v1';
@@ -10,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const ENDPOINT_BOLETIN = 'api/tienda.php?accion=suscribir';
   const ENDPOINT_PEDIDOS = 'api/pedidos.php';
 
-  // Datos bancarios para mostrar al confirmar la orden
   const DATOS_TRANSFERENCIA = {
     titular: 'Titular AURA DECO (Completar nombre)',
     alias: 'auradeco.velas.mp',
@@ -20,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
     nota: 'La transferencia se realiza el mismo día del pedido. Envianos el comprobante por WhatsApp para coordinar la entrega.'
   };
 
-  // Tarifas sincronizadas con api/pedidos.php
   const TARIFAS_ENVIO = {
     retiro:   { label: 'Retiro en taller / punto de entrega', costo: 0,    aplicaGratis: true },
     caba:     { label: 'Envío en el día · CABA',              costo: 4500, aplicaGratis: true },
@@ -37,9 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let textoBusqueda = '';
   let timerAviso = null;
 
-  /* ========================================================================
-     REFERENCIAS AL DOM
-     ======================================================================== */
   const btnMenu = document.querySelector('.cabecera__boton-menu');
   const navPrincipal = document.getElementById('navegacion-principal');
   const enlacesCategoriaNav = document.querySelectorAll('[data-ir-categoria]');
@@ -89,9 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const campoDireccionGrupo = document.getElementById('campo-direccion-grupo');
   const inputClienteDireccion = document.getElementById('cliente-direccion');
 
-  /* ========================================================================
-     UTILIDADES Y NOTIFICACIONES
-     ======================================================================== */
   function escaparHtml(str) {
     return String(str ?? '')
       .replace(/&/g, '&amp;')
@@ -120,9 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function guardarStorage(clave, valor) {
     try {
       localStorage.setItem(clave, JSON.stringify(valor));
-    } catch {
-      // Ignorar si localStorage está restringido
-    }
+    } catch {}
   }
 
   function mostrarAviso(texto) {
@@ -152,9 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return val === null || val === undefined || val === '' ? Infinity : Number(val);
   }
 
-  /* ========================================================================
-     1. MENÚ MÓVIL
-     ======================================================================== */
   function cerrarMenuMovil() {
     if (!navPrincipal || !btnMenu) return;
     navPrincipal.classList.remove('navegacion--abierta');
@@ -176,9 +160,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ========================================================================
-     2. RITUALES, NAVEGACIÓN, BUSCADOR Y FILTROS DEL CATÁLOGO
-     ======================================================================== */
   function seleccionarCategoria(slug, hacerScroll = false) {
     const slugNormalizado = (slug || 'todos').toLowerCase();
     categoriaActiva = slugNormalizado;
@@ -284,9 +265,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* ========================================================================
-     3. FAVORITOS
-     ======================================================================== */
   function obtenerIdProductoDesdeFavorito(botonFav) {
     if (botonFav.dataset.id) return String(botonFav.dataset.id);
     const tarjeta = botonFav.closest('.producto-tarjeta');
@@ -324,9 +302,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sincronizarFavoritosEnDOM();
   });
 
-  /* ========================================================================
-     4. RESEÑAS POR ESTRELLAS
-     ======================================================================== */
   botonesFiltroEstrellas.forEach((boton) => {
     boton.addEventListener('click', () => {
       const filtro = boton.dataset.filtroEstrellas || 'todas';
@@ -344,9 +319,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ========================================================================
-     5. BOLETÍN (CÍRCULO AROMÁTICO -> MYSQL)
-     ======================================================================== */
   if (formBoletin && inputEmailBoletin) {
     formBoletin.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -381,9 +353,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ========================================================================
-     6. DESPLEGABLES DEL PIE DE PÁGINA (<details>)
-     ======================================================================== */
   desplegablesPie.forEach((actual) => {
     actual.addEventListener('toggle', () => {
       if (!actual.open) return;
@@ -398,9 +367,6 @@ document.addEventListener('DOMContentLoaded', () => {
     desplegablesPie.forEach((item) => { item.open = false; });
   });
 
-  /* ========================================================================
-     7. CAJÓN LATERAL "TU BOLSA", ENVÍO POR ZONAS Y CONFIRMACIÓN DE PAGO
-     ======================================================================== */
   function abrirBolsa() {
     if (!cajonBolsa || !fondoBolsa) return;
     fondoBolsa.hidden = false;
@@ -418,7 +384,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btnAbrirBolsa?.setAttribute('aria-expanded', 'false');
     btnAbrirBolsa?.focus();
 
-    // Si estaba en la pantalla de confirmación de pedido, restaurar vista normal para la próxima compra
     if (confirmacionBolsa && !confirmacionBolsa.hidden) {
       confirmacionBolsa.hidden = true;
       confirmacionBolsa.innerHTML = '';
@@ -466,7 +431,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function agregarProductoABolsa(producto) {
     if (!producto || !producto.id) return;
 
-    // Si había una confirmación abierta, limpiarla
     if (confirmacionBolsa && !confirmacionBolsa.hidden) {
       confirmacionBolsa.hidden = true;
       confirmacionBolsa.innerHTML = '';
@@ -768,7 +732,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const urlWhatsApp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 
-      // Limpiar carrito guardado
       bolsa = [];
       guardarStorage(CLAVE_STORAGE_BOLSA, bolsa);
       if (contadorCabecera) {
@@ -793,9 +756,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ========================================================================
-     8. CARGA DINÁMICA DESDE MYSQL (CONEXIÓN CON api/tienda.php)
-     ======================================================================== */
   async function cargarTiendaDesdeBD() {
     try {
       const res = await fetch('api/tienda.php?accion=datos');
@@ -938,14 +898,9 @@ document.addEventListener('DOMContentLoaded', () => {
         sincronizarFavoritosEnDOM();
         renderizarBolsa();
       }
-    } catch {
-      // Si se abre sin PHP activo, conserva el contenido estático del HTML
-    }
+    } catch {}
   }
 
-  /* ========================================================================
-     INICIALIZACIÓN
-     ======================================================================== */
   renderizarBolsa();
   aplicarFiltrosCatalogo();
   sincronizarFavoritosEnDOM();

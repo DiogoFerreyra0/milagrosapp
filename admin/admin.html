@@ -11,7 +11,6 @@
 </head>
 <body class="pagina pagina--admin">
 
-  <!-- Barra superior oscura -->
   <header class="barra-admin">
     <div class="barra-admin__contenedor">
       <div class="barra-admin__izquierda">
@@ -33,7 +32,6 @@
   <main class="admin-principal">
     <div class="admin-principal__contenedor">
 
-      <!-- SECCIÓN 1: TEXTOS DE SECCIONES (COMPRA POR RITUAL Y CATÁLOGO) -->
       <section class="bloque-admin" aria-labelledby="titulo-gestion-secciones">
         <header class="bloque-admin__cabecera">
           <div class="bloque-admin__titulos">
@@ -44,7 +42,6 @@
 
         <form class="editor-secciones" id="formulario-secciones" action="#" method="post">
           <div class="editor-secciones__grilla">
-            <!-- Bloque Compra por ritual -->
             <fieldset class="editor-secciones__tarjeta">
               <legend class="editor-secciones__leyenda">Sección: Compra por ritual</legend>
 
@@ -84,7 +81,6 @@
               </div>
             </fieldset>
 
-            <!-- Bloque Catálogo -->
             <fieldset class="editor-secciones__tarjeta">
               <legend class="editor-secciones__leyenda">Sección: Catálogo</legend>
 
@@ -134,7 +130,6 @@
         </form>
       </section>
 
-      <!-- SECCIÓN 2: CATEGORÍAS Y TARJETAS DE "COMPRA POR RITUAL" -->
       <section class="bloque-admin" aria-labelledby="titulo-gestion-categorias">
         <header class="bloque-admin__cabecera">
           <div class="bloque-admin__titulos">
@@ -168,7 +163,6 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 3: GESTIÓN DE CATÁLOGO (PRODUCTOS) -->
       <section class="bloque-admin" aria-labelledby="titulo-gestion-catalogo">
         <header class="bloque-admin__cabecera">
           <div class="bloque-admin__titulos">
@@ -210,8 +204,6 @@
         </div>
       </section>
 
-      
-      <!-- SECCIÓN 3B: PEDIDOS Y CONFIRMACIÓN DE PAGO -->
       <section class="bloque-admin" id="seccion-pedidos-admin" aria-labelledby="titulo-pedidos-admin">
         <header class="bloque-admin__cabecera">
           <div class="bloque-admin__titulos">
@@ -251,7 +243,6 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 4: SUSCRIPTORES DEL NEWSLETTER -->
       <section class="bloque-admin" aria-labelledby="titulo-suscriptores-admin">
         <header class="bloque-admin__cabecera">
           <div class="bloque-admin__titulos">
@@ -291,9 +282,6 @@
     </div>
   </main>
 
-  <!-- ========================================================================
-       MODAL 1: CREAR / EDITAR CATEGORÍA Y TARJETA DE RITUAL
-       ======================================================================== -->
   <div class="modal-fondo" id="modal-fondo-categoria" hidden></div>
 
   <section
@@ -316,7 +304,6 @@
       <input type="hidden" id="campo-cat-id" name="id" value="">
 
       <div class="modal-producto__cuerpo">
-        <!-- Columna izquierda -->
         <div class="modal-producto__columna-principal">
           <div class="campo-grupo">
             <label for="campo-cat-nombre" class="campo-grupo__etiqueta">
@@ -399,7 +386,6 @@
           </div>
         </div>
 
-        <!-- Columna derecha -->
         <aside class="modal-producto__columna-lateral">
           <div class="campo-grupo">
             <label for="campo-cat-slug" class="campo-grupo__etiqueta">
@@ -446,9 +432,6 @@
     </form>
   </section>
 
-  <!-- ========================================================================
-       MODAL 2: CREAR / EDITAR PRODUCTO
-       ======================================================================== -->
   <div class="modal-fondo" id="modal-fondo-producto" hidden></div>
 
   <section
@@ -471,7 +454,6 @@
       <input type="hidden" id="campo-producto-id" name="id" value="">
 
       <div class="modal-producto__cuerpo">
-        <!-- Columna izquierda -->
         <div class="modal-producto__columna-principal">
           <div class="campo-grupo">
             <label for="campo-nombre" class="campo-grupo__etiqueta">
@@ -562,7 +544,6 @@
           </div>
         </div>
 
-        <!-- Columna derecha -->
         <aside class="modal-producto__columna-lateral">
           <div class="campo-grupo">
             <label for="campo-sku" class="campo-grupo__etiqueta">
@@ -583,7 +564,6 @@
             <label for="campo-categoria" class="campo-grupo__etiqueta">
               Categoría <span class="campo-grupo__obligatorio">*</span>
             </label>
-            <!-- Se llena dinámicamente desde la tabla de categorías -->
             <select id="campo-categoria" name="categoria_id" class="campo-formulario" required></select>
           </div>
 
@@ -633,7 +613,6 @@
   </section>
 
   <script src="panel.js" defer></script>
-
   <script>
     (function () {
       const tbody = document.getElementById('tabla-pedidos-body');
@@ -701,9 +680,7 @@
           if (!res.ok || !data.ok) return;
           listaPedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
           renderizarPedidos();
-        } catch {
-          // Ignorar errores de red temporales
-        }
+        } catch {}
       }
 
       tbody?.addEventListener('click', async (e) => {
@@ -737,100 +714,6 @@
       });
 
       selectFiltro?.addEventListener('change', renderizarPedidos);
-      btnActualizar?.addEventListener('click', cargarPedidos);
-      document.addEventListener('DOMContentLoaded', cargarPedidos);
-    })();
-  </script>
-  
-  <script>
-    (function () {
-      const tbody = document.getElementById('tabla-pedidos-body');
-      const mensajeVacio = document.getElementById('mensaje-sin-pedidos');
-      const btnActualizar = document.getElementById('boton-actualizar-pedidos');
-
-      function esc(v) {
-        return String(v ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function moneda(v) {
-        return '$ ' + Number(v || 0).toLocaleString('es-AR');
-      }
-
-      async function cargarPedidos() {
-        if (!tbody) return;
-        try {
-          const res = await fetch('../api/pedidos.php');
-          const data = await res.json();
-          if (!res.ok || !data.ok) return;
-
-          const pedidos = Array.isArray(data.pedidos) ? data.pedidos : [];
-          if (pedidos.length === 0) {
-            tbody.innerHTML = '';
-            if (mensajeVacio) mensajeVacio.style.display = 'block';
-            return;
-          }
-
-          if (mensajeVacio) mensajeVacio.style.display = 'none';
-          tbody.innerHTML = pedidos.map((p) => {
-            const detalle = (p.items || [])
-              .map((i) => `${esc(i.cantidad)}x ${esc(i.nombre)}`)
-              .join('<br>');
-
-            const acciones = p.estado === 'pendiente'
-              ? `<button type="button" class="boton-admin boton-admin--primario" data-pedido-id="${p.id}" data-accion="confirmar_pago">Confirmar pago</button>
-                 <button type="button" class="boton-admin boton-admin--neutro" data-pedido-id="${p.id}" data-accion="cancelar">Cancelar</button>`
-              : `<span>${Number(p.stock_descontado) === 1 ? 'Stock descontado' : '—'}</span>`;
-
-            return `
-              <tr>
-                <td><strong>${esc(p.numero_orden)}</strong><br><small>${esc(p.creado_en)}</small></td>
-                <td>${esc(p.cliente_nombre)}<br><small>${esc(p.cliente_telefono)}</small></td>
-                <td>${detalle}</td>
-                <td><strong>${moneda(p.total)}</strong></td>
-                <td><strong>${esc(String(p.estado || '').toUpperCase())}</strong></td>
-                <td class="tabla-catalogo__td--derecha">${acciones}</td>
-              </tr>
-            `;
-          }).join('');
-        } catch {
-          // Ignorar errores de red temporales
-        }
-      }
-
-      tbody?.addEventListener('click', async (e) => {
-        const btn = e.target.closest('[data-pedido-id][data-accion]');
-        if (!btn) return;
-        const pedidoId = Number(btn.dataset.pedidoId);
-        const accion = btn.dataset.accion;
-
-        const msg = accion === 'confirmar_pago'
-          ? '¿Confirmar transferencia? Se marcará como abonado y se descontará el stock.'
-          : '¿Cancelar este pedido pendiente?';
-
-        if (!confirm(msg)) return;
-
-        btn.disabled = true;
-        try {
-          const res = await fetch('../api/pedidos.php', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pedido_id: pedidoId, accion })
-          });
-          const data = await res.json();
-          if (!res.ok || !data.ok) {
-            alert(data.error || 'No se pudo actualizar el pedido.');
-            return;
-          }
-          await cargarPedidos();
-        } finally {
-          btn.disabled = false;
-        }
-      });
-
       btnActualizar?.addEventListener('click', cargarPedidos);
       document.addEventListener('DOMContentLoaded', cargarPedidos);
     })();

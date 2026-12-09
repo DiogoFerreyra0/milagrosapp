@@ -18,6 +18,37 @@ if ($accion === 'suscribir' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     responderJson(['ok' => true, 'mensaje' => 'Gracias por unirte al Círculo Botánico.']);
 }
 
+if ($accion === 'stock') {
+    $idsRaw = (string)($_GET['ids'] ?? '');
+    $ids = array_values(array_unique(array_filter(
+        array_map('intval', explode(',', $idsRaw)),
+        static fn(int $id): bool => $id > 0
+    )));
+
+    if (empty($ids)) {
+        responderJson(['ok' => true, 'stock' => []]);
+    }
+
+    $placeholders = implode(',', array_fill(0, count($ids), '?'));
+    $stmt = $pdo->prepare("
+        SELECT id, stock, activo
+        FROM productos
+        WHERE id IN ({$placeholders})
+    ");
+    $stmt->execute($ids);
+    $filas = $stmt->fetchAll();
+
+    $stockMap = [];
+    foreach ($filas as $fila) {
+        $activo = (int)$fila['activo'] === 1;
+        $stockMap[(string)$fila['id']] = $activo
+            ? ($fila['stock'] === null ? null : (int)$fila['stock'])
+            : 0;
+    }
+
+    responderJson(['ok' => true, 'stock' => $stockMap]);
+}
+
 if ($accion === 'datos') {
     $seccionesRows = $pdo->query('SELECT clave, eyebrow, titulo, bajada FROM secciones_textos')->fetchAll();
     $secciones = [];

@@ -13,7 +13,6 @@
 </head>
 <body class="pagina">
 
-  <!-- Animación inicial de carga (se oculta automáticamente al finalizar) -->
   <div class="cargador-vela" role="status" aria-live="polite" aria-label="Cargando AURA DECO">
     <div class="cargador-vela__contenido">
       <svg viewBox="0 0 120 150" class="cargador-vela__svg" aria-hidden="true">
@@ -28,12 +27,10 @@
     </div>
   </div>
 
-  <!-- Barra de anuncio superior -->
   <div class="barra-anuncio" role="region" aria-label="Promoción de envío">
     <p class="barra-anuncio__texto">Envío gratis en compras superiores a $100.000</p>
   </div>
 
-  <!-- Cabecera principal -->
   <header class="cabecera">
     <div class="cabecera__contenedor">
       <button class="cabecera__boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion-principal">
@@ -84,7 +81,6 @@
       </div>
     </div>
 
-    <!-- Barra de búsqueda desplegable -->
     <div class="buscador-desplegable" id="barra-busqueda" role="region" aria-label="Buscador de productos" hidden>
       <div class="buscador-desplegable__contenedor">
         <form class="buscador" role="search" id="formulario-busqueda">
@@ -112,7 +108,6 @@
     </div>
   </header>
 
-  <!-- Fondo oscuro y cajón lateral flotante: Tu bolsa -->
   <div class="fondo-oscuro" id="fondo-bolsa" hidden></div>
 
   <aside class="bolsa" id="cajon-bolsa" role="dialog" aria-modal="true" aria-labelledby="titulo-bolsa" hidden>
@@ -137,7 +132,6 @@
     </div>
 
     <div class="bolsa__cuerpo">
-      <!-- Estado vacío -->
       <div class="bolsa__vacia" id="bolsa-vacia">
         <svg class="bolsa__icono-vacia" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 8h12l1 12H5L6 8Z"></path>
@@ -147,10 +141,7 @@
         <a href="#catalogo" class="boton boton--primario bolsa__boton-descubrir" id="boton-descubrir-aromas">Descubrir aromas</a>
       </div>
 
-      <!-- Listado de ítems -->
       <ul class="bolsa__lista" id="contenedor-items-bolsa" hidden></ul>
-
-      <!-- Vista de confirmación post-pedido con datos de transferencia -->
       <div class="bolsa__confirmacion" id="bolsa-confirmacion" hidden></div>
     </div>
 
@@ -213,7 +204,6 @@
 
   <main class="principal" id="inicio">
 
-    <!-- 1. HERO -->
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="hero__contenedor">
         <div class="hero__contenido">
@@ -267,7 +257,6 @@
       </div>
     </section>
 
-    <!-- 2. FRANJA DE BENEFICIOS -->
     <section class="beneficios" aria-label="Beneficios">
       <div class="beneficios__contenedor">
         <ul class="beneficios__lista">
@@ -328,7 +317,6 @@
       </div>
     </section>
 
-    <!-- 3. COMPRA POR RITUAL -->
     <section class="rituales" id="rituales" aria-labelledby="rituales-titulo">
       <div class="rituales__contenedor">
         <header class="rituales__cabecera">
@@ -450,7 +438,6 @@
       </div>
     </section>
 
-    <!-- 4. CATÁLOGO (Contenedor vacío: los productos los carga el panel administrativo) -->
     <section class="catalogo" id="catalogo" aria-labelledby="catalogo-titulo">
       <div class="catalogo__contenedor">
         <header class="catalogo__cabecera">
@@ -471,11 +458,9 @@
           <button class="filtros__boton" type="button" role="tab" aria-selected="false" data-categoria="sahumerios">Sahumerios</button>
         </div>
 
-        <!-- Contenedor vacío para inyectar los productos desde tu panel administrativo -->
         <div class="catalogo__grilla" id="contenedor-productos" aria-live="polite"></div>
         <p class="catalogo__vacio" id="mensaje-vacio-catalogo">No encontramos aromas con esa búsqueda.</p>
 
-        <!-- Plantilla de referencia (oculta) con las clases BEM exactas para tu panel/JS -->
         <template id="plantilla-producto">
           <article class="producto-tarjeta" data-categoria="" data-busqueda="">
             <div class="producto-tarjeta__media">
@@ -513,7 +498,6 @@
           </article>
         </template>
 
-        <!-- Comunidad Instagram -->
         <div class="comunidad">
           <a href="https://www.instagram.com/aura_deco2/" class="comunidad__enlace" target="_blank" rel="noopener noreferrer" aria-label="Seguir a AURA DECO en Instagram">
             <svg class="comunidad__icono" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -570,7 +554,6 @@
       </div>
     </section>
 
-    <!-- 5. CALIFICACIONES -->
     <section class="calificaciones" aria-labelledby="calificaciones-titulo">
       <div class="calificaciones__contenedor">
         <aside class="calificaciones__resumen">
@@ -671,7 +654,6 @@
       </div>
     </section>
 
-    <!-- 6. NUESTRA FORMA DE HACER -->
     <section class="esencia" id="nuestra-esencia" aria-labelledby="esencia-titulo">
       <div class="esencia__contenedor">
         <div class="esencia__media">
@@ -719,7 +701,6 @@
       </div>
     </section>
 
-    <!-- 7. NEWSLETTER (CÍRCULO BOTÁNICO) -->
     <section class="boletin" aria-labelledby="boletin-titulo">
       <div class="boletin__contenedor">
         <span class="boletin__eyebrow">Cartas desde el taller</span>
@@ -737,7 +718,6 @@
 
   </main>
 
-  <!-- 8. PIE DE PÁGINA (con paneles informativos interactivos <details>) -->
   <footer class="pie">
     <div class="pie__contenedor">
       <div class="pie__columnas">
@@ -888,7 +868,6 @@
     </div>
   </footer>
 
-  <!-- Botón flotante de WhatsApp -->
   <a href="https://wa.me/5491137568603" class="boton-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp" title="Abrir WhatsApp">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4.1Z"></path>

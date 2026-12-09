@@ -5,7 +5,6 @@ require_once __DIR__ . '/conexion.php';
 
 $metodo = $_SERVER['REQUEST_METHOD'];
 
-// Tarifas oficiales por zona (editar con los valores reales de la mensajería)
 const ENVIO_GRATIS_MINIMO = 100000;
 const TARIFAS_ENVIO = [
     'retiro'   => ['label' => 'Retiro en taller / punto de entrega', 'costo' => 0,     'aplica_gratis' => true],
@@ -25,7 +24,6 @@ function verificarAdmin(): void {
 }
 
 try {
-    // 1. CREAR PEDIDO DESDE EL CHECKOUT (PÚBLICO)
     if ($metodo === 'POST') {
         $datos = json_decode(file_get_contents('php://input'), true);
         $nombre = trim($datos['cliente_nombre'] ?? '');
@@ -133,7 +131,6 @@ try {
         exit;
     }
 
-    // 2. LISTAR PEDIDOS EN PANEL ADMIN
     if ($metodo === 'GET') {
         verificarAdmin();
 
@@ -156,7 +153,6 @@ try {
         exit;
     }
 
-    // 3. CONFIRMAR PAGO Y DESCONTAR STOCK (PANEL ADMIN)
     if ($metodo === 'PUT') {
         verificarAdmin();
 
