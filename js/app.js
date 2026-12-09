@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
-     CONFIGURACIÓN Y ESTADO GLOBAL
+     CONFIGURACIÓN Y DATOS DE PAGO / ENVÍO (EDITAR CON DATOS DE LA CLIENTA)
      ======================================================================== */
   const ENVIO_GRATIS_MINIMO = 100000;
   const CLAVE_STORAGE_BOLSA = 'auradeco_bolsa_v1';
@@ -10,8 +10,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const ENDPOINT_BOLETIN = 'api/tienda.php?accion=suscribir';
   const ENDPOINT_PEDIDOS = 'api/pedidos.php';
 
+  // Datos bancarios para mostrar al confirmar la orden
+  const DATOS_TRANSFERENCIA = {
+    titular: 'Titular AURA DECO (Completar nombre)',
+    alias: 'auradeco.velas.mp',
+    cvu: '0000003100000000000000',
+    cuit: '27-00000000-0',
+    entidad: 'Mercado Pago / Transferencia Bancaria',
+    nota: 'La transferencia se realiza el mismo día del pedido. Envianos el comprobante por WhatsApp para coordinar la entrega.'
+  };
+
+  // Tarifas sincronizadas con api/pedidos.php
+  const TARIFAS_ENVIO = {
+    retiro:   { label: 'Retiro en taller / punto de entrega', costo: 0,    aplicaGratis: true },
+    caba:     { label: 'Envío en el día · CABA',              costo: 4500, aplicaGratis: true },
+    zona_1:   { label: 'Envío en el día · Zona 1 (AMBA)',     costo: 6000, aplicaGratis: true },
+    zona_2:   { label: 'Envío en el día · Zona 2 (AMBA)',     costo: 7500, aplicaGratis: true },
+    zona_3:   { label: 'Envío en el día · Zona 3 (AMBA)',     costo: 9500, aplicaGratis: true },
+    interior: { label: 'Resto del país / Correo (a coordinar)', costo: 0,  aplicaGratis: false }
+  };
+
   let bolsa = leerStorage(CLAVE_STORAGE_BOLSA, []);
   let favoritos = leerStorage(CLAVE_STORAGE_FAVORITOS, []);
+  let mapaStockProductos = new Map();
   let categoriaActiva = 'todos';
   let textoBusqueda = '';
   let timerAviso = null;
@@ -50,16 +71,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const cajonBolsa = document.getElementById('cajon-bolsa');
   const contadorCabecera = document.getElementById('contador-bolsa');
   const textoCantidadBolsa = document.getElementById('texto-cantidad-bolsa');
+  const bloqueProgresoEnvio = document.getElementById('bloque-progreso-envio');
   const barraProgresoEnvio = document.getElementById('barra-progreso-envio');
   const rellenoProgresoEnvio = document.getElementById('relleno-progreso-envio');
   const mensajeEnvioGratis = document.getElementById('mensaje-envio-gratis');
   const bolsaVacia = document.getElementById('bolsa-vacia');
   const listaBolsa = document.getElementById('contenedor-items-bolsa');
+  const confirmacionBolsa = document.getElementById('bolsa-confirmacion');
   const pieBolsa = document.getElementById('pie-bolsa');
+  const subtotalProductosBolsa = document.getElementById('subtotal-productos-bolsa');
+  const costoEnvioBolsa = document.getElementById('costo-envio-bolsa');
   const subtotalBolsa = document.getElementById('subtotal-bolsa');
   const btnFinalizarPedido = document.getElementById('boton-finalizar-pedido');
   const inputClienteNombre = document.getElementById('cliente-nombre');
   const inputClienteTelefono = document.getElementById('cliente-telefono');
+  const selectMetodoEnvio = document.getElementById('metodo-envio');
+  const campoDireccionGrupo = document.getElementById('campo-direccion-grupo');
+  const inputClienteDireccion = document.getElementById('cliente-direccion');
 
   /* ========================================================================
      UTILIDADES Y NOTIFICACIONES
@@ -93,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       localStorage.setItem(clave, JSON.stringify(valor));
     } catch {
-      // Ignorar si el navegador bloquea localStorage
+      // Ignorar si localStorage está restringido
     }
   }
 
@@ -114,7 +142,14 @@ document.addEventListener('DOMContentLoaded', () => {
     window.clearTimeout(timerAviso);
     timerAviso = window.setTimeout(() => {
       aviso.classList.remove('aviso-flotante--visible');
-    }, 2400);
+    }, 2600);
+  }
+
+  function obtenerStockDisponible(id) {
+    const key = String(id);
+    if (!mapaStockProductos.has(key)) return Infinity;
+    const val = mapaStockProductos.get(key);
+    return val === null || val === undefined || val === '' ? Infinity : Number(val);
   }
 
   /* ========================================================================
@@ -148,8 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const slugNormalizado = (slug || 'todos').toLowerCase();
     categoriaActiva = slugNormalizado;
 
-    const botonesActuales = document.querySelectorAll('.filtros__boton');
-    botonesActuales.forEach((boton) => {
+    document.querySelectorAll('.filtros__boton').forEach((boton) => {
       const coincide = (boton.dataset.categoria || 'todos').toLowerCase() === slugNormalizado;
       boton.classList.toggle('filtros__boton--activo', coincide);
       boton.setAttribute('aria-selected', String(coincide));
@@ -162,14 +196,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Delegación para filtros (funciona aunque las categorías vengan de MySQL)
   contenedorFiltros?.addEventListener('click', (e) => {
     const boton = e.target.closest('.filtros__boton');
     if (!boton) return;
     seleccionarCategoria(boton.dataset.categoria || 'todos', false);
   });
 
-  // Delegación para tarjetas de "Compra por ritual"
   contenedorRituales?.addEventListener('click', (e) => {
     const tarjeta = e.target.closest('[data-ritual-categoria]');
     if (!tarjeta) return;
@@ -177,7 +209,6 @@ document.addEventListener('DOMContentLoaded', () => {
     seleccionarCategoria(tarjeta.dataset.ritualCategoria, true);
   });
 
-  // Enlaces "Velas" y "Aromas" del header
   enlacesCategoriaNav.forEach((enlace) => {
     enlace.addEventListener('click', (e) => {
       e.preventDefault();
@@ -314,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     5. BOLETÍN (CÍRCULO BOTÁNICO -> MYSQL)
+     5. BOLETÍN (CÍRCULO AROMÁTICO -> MYSQL)
      ======================================================================== */
   if (formBoletin && inputEmailBoletin) {
     formBoletin.addEventListener('submit', async (e) => {
@@ -335,16 +366,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!respuesta.ok || !data.ok) throw new Error(data.error || 'Error');
 
         formBoletin.reset();
-        mostrarAviso('Gracias por unirte al Círculo Botánico');
+        mostrarAviso('Gracias por unirte al Círculo Aromático');
       } catch {
-        // Respaldo local si se prueba sin servidor PHP
         const suscriptores = leerStorage(CLAVE_STORAGE_BOLETIN, []);
         if (!suscriptores.some((s) => s.email === email)) {
           suscriptores.push({ email, fecha: new Date().toLocaleString('es-AR') });
           guardarStorage(CLAVE_STORAGE_BOLETIN, suscriptores);
         }
         formBoletin.reset();
-        mostrarAviso('Gracias por unirte al Círculo Botánico');
+        mostrarAviso('Gracias por unirte al Círculo Aromático');
       } finally {
         if (botonEnviar) botonEnviar.disabled = false;
       }
@@ -369,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     7. CAJÓN LATERAL "TU BOLSA" Y ENVÍO GRATIS ($ 100.000)
+     7. CAJÓN LATERAL "TU BOLSA", ENVÍO POR ZONAS Y CONFIRMACIÓN DE PAGO
      ======================================================================== */
   function abrirBolsa() {
     if (!cajonBolsa || !fondoBolsa) return;
@@ -387,6 +417,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
     btnAbrirBolsa?.setAttribute('aria-expanded', 'false');
     btnAbrirBolsa?.focus();
+
+    // Si estaba en la pantalla de confirmación de pedido, restaurar vista normal para la próxima compra
+    if (confirmacionBolsa && !confirmacionBolsa.hidden) {
+      confirmacionBolsa.hidden = true;
+      confirmacionBolsa.innerHTML = '';
+      if (bloqueProgresoEnvio) bloqueProgresoEnvio.hidden = false;
+      renderizarBolsa();
+    }
   }
 
   btnAbrirBolsa?.addEventListener('click', abrirBolsa);
@@ -405,11 +443,49 @@ document.addEventListener('DOMContentLoaded', () => {
     desplegablesPie.forEach((item) => { item.open = false; });
   });
 
+  selectMetodoEnvio?.addEventListener('change', () => {
+    const zona = selectMetodoEnvio.value;
+    if (campoDireccionGrupo) {
+      campoDireccionGrupo.hidden = zona === 'retiro';
+    }
+    renderizarBolsa();
+  });
+
+  function calcularEnvio(subtotalProductos) {
+    const claveZona = selectMetodoEnvio?.value || 'retiro';
+    const info = TARIFAS_ENVIO[claveZona] || TARIFAS_ENVIO.retiro;
+    const esGratis = info.aplicaGratis && subtotalProductos >= ENVIO_GRATIS_MINIMO;
+    return {
+      claveZona,
+      label: info.label,
+      costo: esGratis ? 0 : info.costo,
+      esGratis
+    };
+  }
+
   function agregarProductoABolsa(producto) {
     if (!producto || !producto.id) return;
 
+    // Si había una confirmación abierta, limpiarla
+    if (confirmacionBolsa && !confirmacionBolsa.hidden) {
+      confirmacionBolsa.hidden = true;
+      confirmacionBolsa.innerHTML = '';
+      if (bloqueProgresoEnvio) bloqueProgresoEnvio.hidden = false;
+    }
+
+    const stockMax = obtenerStockDisponible(producto.id);
+    if (stockMax <= 0) {
+      mostrarAviso('Este producto se encuentra sin stock');
+      return;
+    }
+
     const existente = bolsa.find((item) => String(item.id) === String(producto.id));
     if (existente) {
+      if (existente.cantidad + 1 > stockMax) {
+        mostrarAviso(`Stock máximo disponible: ${stockMax} un.`);
+        abrirBolsa();
+        return;
+      }
       existente.cantidad += 1;
     } else {
       bolsa.push({
@@ -432,7 +508,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const indice = bolsa.findIndex((item) => String(item.id) === String(id));
     if (indice === -1) return;
 
-    bolsa[indice].cantidad += delta;
+    const nuevaCantidad = bolsa[indice].cantidad + delta;
+    if (delta > 0) {
+      const stockMax = obtenerStockDisponible(id);
+      if (nuevaCantidad > stockMax) {
+        mostrarAviso(`Stock máximo disponible: ${stockMax} un.`);
+        return;
+      }
+    }
+
+    bolsa[indice].cantidad = nuevaCantidad;
     if (bolsa[indice].cantidad <= 0) {
       bolsa.splice(indice, 1);
     }
@@ -448,8 +533,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderizarBolsa() {
+    if (confirmacionBolsa && !confirmacionBolsa.hidden) return;
+
     const totalUnidades = bolsa.reduce((acc, item) => acc + item.cantidad, 0);
-    const subtotal = bolsa.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+    const subtotalProductos = bolsa.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
 
     if (contadorCabecera) {
       contadorCabecera.textContent = totalUnidades;
@@ -463,15 +550,15 @@ document.addEventListener('DOMContentLoaded', () => {
       textoCantidadBolsa.textContent = `${totalUnidades} ${totalUnidades === 1 ? 'producto' : 'productos'}`;
     }
 
-    const porcentaje = Math.min(100, Math.round((subtotal / ENVIO_GRATIS_MINIMO) * 100));
+    const porcentaje = Math.min(100, Math.round((subtotalProductos / ENVIO_GRATIS_MINIMO) * 100));
     barraProgresoEnvio?.setAttribute('aria-valuenow', String(porcentaje));
     if (rellenoProgresoEnvio) rellenoProgresoEnvio.style.width = `${porcentaje}%`;
 
     if (mensajeEnvioGratis) {
       mensajeEnvioGratis.textContent =
-        subtotal >= ENVIO_GRATIS_MINIMO
-          ? 'Tu envío es gratis'
-          : `Te faltan ${formatearMoneda(ENVIO_GRATIS_MINIMO - subtotal)} para tener envío gratis`;
+        subtotalProductos >= ENVIO_GRATIS_MINIMO
+          ? 'Tenés envío gratis en CABA y AMBA'
+          : `Te faltan ${formatearMoneda(ENVIO_GRATIS_MINIMO - subtotalProductos)} para tener envío gratis en CABA y AMBA`;
     }
 
     if (bolsa.length === 0) {
@@ -484,35 +571,49 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const envio = calcularEnvio(subtotalProductos);
+    const totalFinal = subtotalProductos + envio.costo;
+
     if (bolsaVacia) bolsaVacia.hidden = true;
     if (listaBolsa) listaBolsa.hidden = false;
     if (pieBolsa) pieBolsa.hidden = false;
-    if (subtotalBolsa) subtotalBolsa.textContent = formatearMoneda(subtotal);
+    if (subtotalProductosBolsa) subtotalProductosBolsa.textContent = formatearMoneda(subtotalProductos);
+    if (costoEnvioBolsa) {
+      costoEnvioBolsa.textContent =
+        envio.claveZona === 'interior'
+          ? 'A coordinar'
+          : envio.costo === 0
+            ? 'Gratis'
+            : formatearMoneda(envio.costo);
+    }
+    if (subtotalBolsa) subtotalBolsa.textContent = formatearMoneda(totalFinal);
 
     if (listaBolsa) {
       listaBolsa.innerHTML = bolsa
-        .map(
-          (item) => `
-          <li class="bolsa-item" data-id="${escaparHtml(item.id)}">
-            ${item.imagen ? `<img src="${escaparHtml(item.imagen)}" alt="${escaparHtml(item.nombre)}" class="bolsa-item__imagen">` : ''}
-            <div class="bolsa-item__info">
-              <div class="bolsa-item__superior">
-                <strong class="bolsa-item__nombre">${escaparHtml(item.nombre)}</strong>
-                <button type="button" class="bolsa-item__eliminar" data-accion="eliminar" aria-label="Quitar ${escaparHtml(item.nombre)}">×</button>
-              </div>
-              ${item.variante ? `<span class="bolsa-item__variante">${escaparHtml(item.variante)}</span>` : ''}
-              <div class="bolsa-item__inferior">
-                <div class="bolsa-item__cantidad">
-                  <button type="button" class="bolsa-item__btn-cant" data-accion="restar" aria-label="Restar unidad">−</button>
-                  <span class="bolsa-item__valor-cant">${item.cantidad}</span>
-                  <button type="button" class="bolsa-item__btn-cant" data-accion="sumar" aria-label="Sumar unidad">+</button>
+        .map((item) => {
+          const stockMax = obtenerStockDisponible(item.id);
+          const topeAlcanzado = item.cantidad >= stockMax;
+          return `
+            <li class="bolsa-item" data-id="${escaparHtml(item.id)}">
+              ${item.imagen ? `<img src="${escaparHtml(item.imagen)}" alt="${escaparHtml(item.nombre)}" class="bolsa-item__imagen">` : ''}
+              <div class="bolsa-item__info">
+                <div class="bolsa-item__superior">
+                  <strong class="bolsa-item__nombre">${escaparHtml(item.nombre)}</strong>
+                  <button type="button" class="bolsa-item__eliminar" data-accion="eliminar" aria-label="Quitar ${escaparHtml(item.nombre)}">×</button>
                 </div>
-                <span class="bolsa-item__precio">${formatearMoneda(item.precio * item.cantidad)}</span>
+                ${item.variante ? `<span class="bolsa-item__variante">${escaparHtml(item.variante)}</span>` : ''}
+                <div class="bolsa-item__inferior">
+                  <div class="bolsa-item__cantidad">
+                    <button type="button" class="bolsa-item__btn-cant" data-accion="restar" aria-label="Restar unidad">−</button>
+                    <span class="bolsa-item__valor-cant">${item.cantidad}</span>
+                    <button type="button" class="bolsa-item__btn-cant" data-accion="sumar" aria-label="Sumar unidad" ${topeAlcanzado ? 'disabled' : ''}>+</button>
+                  </div>
+                  <span class="bolsa-item__precio">${formatearMoneda(item.precio * item.cantidad)}</span>
+                </div>
               </div>
-            </div>
-          </li>
-        `
-        )
+            </li>
+          `;
+        })
         .join('');
     }
   }
@@ -531,7 +632,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('click', (e) => {
     const btnAgregar = e.target.closest('[data-agregar-bolsa]');
-    if (!btnAgregar) return;
+    if (!btnAgregar || btnAgregar.disabled) return;
 
     agregarProductoABolsa({
       id: btnAgregar.dataset.id,
@@ -542,15 +643,76 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  function mostrarConfirmacionOrden({ numeroOrden, nombre, total, urlWhatsApp }) {
+    if (!confirmacionBolsa) return;
+
+    if (bolsaVacia) bolsaVacia.hidden = true;
+    if (listaBolsa) listaBolsa.hidden = true;
+    if (pieBolsa) pieBolsa.hidden = true;
+    if (bloqueProgresoEnvio) bloqueProgresoEnvio.hidden = true;
+    if (textoCantidadBolsa) textoCantidadBolsa.textContent = `Orden ${numeroOrden}`;
+
+    confirmacionBolsa.innerHTML = `
+      <div class="confirmacion-orden__aviso">
+        <span class="confirmacion-orden__badge">Pendiente de pago</span>
+        <h3 class="confirmacion-orden__titulo">Un paso más, ${escaparHtml(nombre)}.</h3>
+        <p class="confirmacion-orden__texto">
+          Tu orden <strong>${escaparHtml(numeroOrden)}</strong> fue registrada por un total de <strong>${formatearMoneda(total)}</strong>.
+          Realizá la transferencia con los datos de abajo y envianos el comprobante por WhatsApp.
+        </p>
+      </div>
+
+      <div class="confirmacion-orden__banco">
+        <strong style="font-size: 13px;">Datos para transferencia</strong>
+        <p class="confirmacion-orden__texto">${escaparHtml(DATOS_TRANSFERENCIA.nota)}</p>
+        <div class="confirmacion-orden__datos">
+          <span><strong>Titular:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.titular)}</span>
+          <span><strong>Alias:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.alias)}</span>
+          <span><strong>CVU / CBU:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.cvu)}</span>
+          <span><strong>CUIT / CUIL:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.cuit)}</span>
+          <span><strong>Entidad:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.entidad)}</span>
+        </div>
+      </div>
+
+      <div class="confirmacion-orden__acciones">
+        <button type="button" class="boton boton--secundario-borde" id="btn-copiar-alias">
+          Copiar Alias (${escaparHtml(DATOS_TRANSFERENCIA.alias)})
+        </button>
+        <a href="${escaparHtml(urlWhatsApp)}" target="_blank" rel="noopener noreferrer" class="boton boton--primario">
+          Enviar comprobante por WhatsApp
+        </a>
+      </div>
+    `;
+
+    confirmacionBolsa.hidden = false;
+
+    document.getElementById('btn-copiar-alias')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(DATOS_TRANSFERENCIA.alias);
+        mostrarAviso('Alias copiado al portapapeles');
+      } catch {
+        mostrarAviso(`Alias: ${DATOS_TRANSFERENCIA.alias}`);
+      }
+    });
+  }
+
   btnFinalizarPedido?.addEventListener('click', async () => {
     if (bolsa.length === 0) return;
 
     const nombre = inputClienteNombre ? inputClienteNombre.value.trim() : '';
     const telefono = inputClienteTelefono ? inputClienteTelefono.value.trim() : '';
+    const metodoEnvio = selectMetodoEnvio ? selectMetodoEnvio.value : 'retiro';
+    const direccionEnvio = inputClienteDireccion ? inputClienteDireccion.value.trim() : '';
 
     if (!nombre || !telefono) {
       mostrarAviso('Completá tu nombre y teléfono para generar la orden');
       (!nombre ? inputClienteNombre : inputClienteTelefono)?.focus();
+      return;
+    }
+
+    if (metodoEnvio !== 'retiro' && !direccionEnvio) {
+      mostrarAviso('Completá tu dirección y localidad para el envío');
+      inputClienteDireccion?.focus();
       return;
     }
 
@@ -565,6 +727,8 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify({
           cliente_nombre: nombre,
           cliente_telefono: telefono,
+          metodo_envio: metodoEnvio,
+          direccion_envio: direccionEnvio,
           items: bolsa.map((item) => ({
             id: Number(item.id),
             cantidad: Number(item.cantidad)
@@ -581,33 +745,46 @@ document.addEventListener('DOMContentLoaded', () => {
         (item) =>
           `• ${item.cantidad}x ${item.nombre}${item.variante ? ` (${item.variante})` : ''} — ${formatearMoneda(item.precio * item.cantidad)}`
       );
-      const total = data.total ?? bolsa.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
-      const envioTexto = Number(total) >= ENVIO_GRATIS_MINIMO ? 'Envío gratis incluido' : 'Envío a coordinar';
+
+      const costoEnvioTxt =
+        metodoEnvio === 'interior'
+          ? 'A coordinar'
+          : Number(data.costo_envio) === 0
+            ? 'Gratis'
+            : formatearMoneda(data.costo_envio);
 
       const mensaje = [
         `Hola AURA DECO! Generé el pedido *${data.numero_orden}*:`,
         '',
         ...lineas,
         '',
-        `*Total:* ${formatearMoneda(total)} (${envioTexto})`,
+        `*Entrega:* ${data.metodo_envio_label} (${costoEnvioTxt})`,
+        metodoEnvio !== 'retiro' ? `*Dirección:* ${direccionEnvio}` : '',
+        `*Total a transferir:* ${formatearMoneda(data.total)}`,
         `*Nombre:* ${nombre}`,
         `*Teléfono:* ${telefono}`,
-        'Quedo a la espera de los datos de transferencia para abonar.'
-      ].join('\n');
+        'Te adjunto el comprobante de transferencia.'
+      ].filter(Boolean).join('\n');
 
-      window.open(
-        `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`,
-        '_blank',
-        'noopener,noreferrer'
-      );
+      const urlWhatsApp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 
+      // Limpiar carrito guardado
       bolsa = [];
       guardarStorage(CLAVE_STORAGE_BOLSA, bolsa);
-      renderizarBolsa();
+      if (contadorCabecera) {
+        contadorCabecera.textContent = '0';
+        contadorCabecera.hidden = true;
+      }
       if (inputClienteNombre) inputClienteNombre.value = '';
       if (inputClienteTelefono) inputClienteTelefono.value = '';
-      cerrarBolsa();
-      mostrarAviso(`Pedido ${data.numero_orden} registrado`);
+      if (inputClienteDireccion) inputClienteDireccion.value = '';
+
+      mostrarConfirmacionOrden({
+        numeroOrden: data.numero_orden,
+        nombre,
+        total: data.total,
+        urlWhatsApp
+      });
     } catch (error) {
       mostrarAviso(error.message || 'Error al registrar el pedido');
     } finally {
@@ -626,7 +803,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
       if (!data.ok) return;
 
-      // Textos editables de secciones
       if (data.secciones?.rituales) {
         const secRit = document.getElementById('rituales');
         if (secRit) {
@@ -651,7 +827,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Categorías (filtros + tarjetas de Compra por ritual)
       if (Array.isArray(data.categorias) && data.categorias.length > 0) {
         if (contenedorFiltros) {
           contenedorFiltros.innerHTML =
@@ -688,12 +863,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Productos del catálogo
       if (contenedorProductos && plantillaProducto && Array.isArray(data.productos)) {
         contenedorProductos.innerHTML = '';
+        mapaStockProductos.clear();
         const fragmento = document.createDocumentFragment();
 
         data.productos.forEach((prod) => {
+          const stockNum = prod.stock === null || prod.stock === undefined || prod.stock === ''
+            ? null
+            : Number(prod.stock);
+          const sinStock = stockNum !== null && stockNum <= 0;
+          mapaStockProductos.set(String(prod.id), stockNum);
+
           const clon = plantillaProducto.content.cloneNode(true);
           const articulo = clon.querySelector('.producto-tarjeta');
           const img = clon.querySelector('.producto-tarjeta__imagen');
@@ -708,11 +889,17 @@ document.addEventListener('DOMContentLoaded', () => {
           articulo.dataset.id = String(prod.id);
           articulo.dataset.categoria = (prod.categoria_slug || '').toLowerCase();
           articulo.dataset.busqueda = `${prod.nombre} ${prod.descripcion} ${prod.categoria_nombre} ${prod.etiqueta || ''}`.toLowerCase();
+          if (sinStock) {
+            articulo.classList.add('producto-tarjeta--sin-stock');
+          }
 
           img.src = prod.imagen;
           img.alt = prod.nombre;
 
-          if (prod.etiqueta) {
+          if (sinStock) {
+            etiqueta.textContent = 'Sin stock';
+            etiqueta.classList.add('producto-tarjeta__etiqueta--agotado');
+          } else if (prod.etiqueta) {
             etiqueta.textContent = prod.etiqueta;
           } else {
             etiqueta.remove();
@@ -736,6 +923,11 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.dataset.variante = prod.descripcion;
             btn.dataset.precio = String(prod.precio);
             btn.dataset.imagen = prod.imagen;
+            if (sinStock) {
+              btn.disabled = true;
+              const spanTxt = btn.querySelector('span');
+              if (spanTxt) spanTxt.textContent = 'Sin stock';
+            }
           });
 
           fragmento.appendChild(clon);
@@ -744,6 +936,7 @@ document.addEventListener('DOMContentLoaded', () => {
         contenedorProductos.appendChild(fragmento);
         aplicarFiltrosCatalogo();
         sincronizarFavoritosEnDOM();
+        renderizarBolsa();
       }
     } catch {
       // Si se abre sin PHP activo, conserva el contenido estático del HTML

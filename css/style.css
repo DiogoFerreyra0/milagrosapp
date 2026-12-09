@@ -2508,3 +2508,134 @@ body.pagina {
     height: 3.25rem;
   }
 }
+
+/* ==========================================================================
+   CHECKOUT POR ZONAS, STOCK Y CONFIRMACIÓN DE TRANSFERENCIA
+   ========================================================================== */
+.bolsa__datos-cliente {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.bolsa__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bolsa__campo[hidden] {
+  display: none;
+}
+
+.bolsa__etiqueta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.bolsa__input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-borde-medio);
+  border-radius: 8px;
+  background-color: var(--color-superficie);
+  font-family: var(--fuente-sans);
+  font-size: 13px;
+  color: var(--color-texto);
+}
+
+.bolsa__resumen-montos {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-borde);
+}
+
+.bolsa__fila-monto {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-texto-suave);
+}
+
+/* Estado sin stock en tarjetas del catálogo */
+.producto-tarjeta--sin-stock .producto-tarjeta__imagen {
+  opacity: 0.6;
+  filter: grayscale(25%);
+}
+
+.producto-tarjeta__etiqueta--agotado {
+  background-color: var(--color-texto);
+  color: var(--color-superficie);
+}
+
+.producto-tarjeta__agregar-hover:disabled,
+.producto-tarjeta__agregar-movil:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Tarjeta de confirmación post-pedido dentro de la bolsa */
+.bolsa__confirmacion {
+  padding-block: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.bolsa__confirmacion[hidden] {
+  display: none;
+}
+
+.confirmacion-orden__aviso,
+.confirmacion-orden__banco {
+  border: 1px solid var(--color-borde-medio);
+  border-radius: 12px;
+  background-color: var(--color-superficie);
+  padding: 1.1rem;
+}
+
+.confirmacion-orden__badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.confirmacion-orden__titulo {
+  margin-top: 0.5rem;
+  font-family: var(--fuente-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.confirmacion-orden__texto {
+  margin-top: 0.35rem;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-texto-suave);
+}
+
+.confirmacion-orden__datos {
+  margin-top: 0.65rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 12.5px;
+  color: var(--color-texto);
+}
+
+.confirmacion-orden__acciones {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.boton--secundario-borde {
+  border: 1px solid var(--color-primario);
+  color: var(--color-primario);
+  background-color: transparent;
+}
