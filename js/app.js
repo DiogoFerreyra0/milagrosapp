@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const CLAVE_STORAGE_BOLETIN = 'auradeco_boletin_v1';
   const TELEFONO_WHATSAPP = '5491137568603';
   const ENDPOINT_BOLETIN = 'api/tienda.php?accion=suscribir';
+  const ENDPOINT_STOCK = 'api/tienda.php?accion=stock';
   const ENDPOINT_PEDIDOS = 'api/pedidos.php';
 
   const DATOS_TRANSFERENCIA = {
@@ -137,6 +138,44 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mapaStockProductos.has(key)) return Infinity;
     const val = mapaStockProductos.get(key);
     return val === null || val === undefined || val === '' ? Infinity : Number(val);
+  }
+
+  async function sincronizarStockBolsa() {
+    if (!Array.isArray(bolsa) || bolsa.length === 0) return;
+    const ids = bolsa
+      .map((item) => Number(item.id))
+      .filter((n) => Number.isInteger(n) && n > 0);
+    if (ids.length === 0) return;
+
+    try {
+      const res = await fetch(`${ENDPOINT_STOCK}&ids=${encodeURIComponent(ids.join(','))}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.ok || !data.stock || typeof data.stock !== 'object') return;
+
+      let huboAjuste = false;
+      Object.entries(data.stock).forEach(([idStr, stockVal]) => {
+        mapaStockProductos.set(String(idStr), stockVal);
+        if (stockVal !== null && stockVal !== undefined) {
+          const maxDisp = Number(stockVal);
+          const item = bolsa.find((x) => String(x.id) === String(idStr));
+          if (item && item.cantidad > maxDisp) {
+            item.cantidad = Math.max(0, maxDisp);
+            huboAjuste = true;
+          }
+        }
+      });
+
+      const antes = bolsa.length;
+      bolsa = bolsa.filter((x) => x.cantidad > 0);
+      if (bolsa.length !== antes) huboAjuste = true;
+
+      if (huboAjuste) {
+        guardarStorage(CLAVE_STORAGE_BOLSA, bolsa);
+        mostrarAviso('Ajustamos cantidades según el stock disponible');
+      }
+      renderizarBolsa();
+    } catch {}
   }
 
   function cerrarMenuMovil() {
@@ -374,6 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = 'hidden';
     btnAbrirBolsa?.setAttribute('aria-expanded', 'true');
     btnCerrarBolsa?.focus();
+    sincronizarStockBolsa();
   }
 
   function cerrarBolsa() {
@@ -661,6 +701,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   btnFinalizarPedido?.addEventListener('click', async () => {
+    if (bolsa.length === 0) return;
+
+    await sincronizarStockBolsa();
     if (bolsa.length === 0) return;
 
     const nombre = inputClienteNombre ? inputClienteNombre.value.trim() : '';
