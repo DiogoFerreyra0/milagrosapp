@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const ENVIO_GRATIS_MINIMO = 100000;
+  let envioGratisMinimo = 100000;
   const CLAVE_STORAGE_BOLSA = 'auradeco_bolsa_v1';
   const CLAVE_STORAGE_FAVORITOS = 'auradeco_favoritos_v1';
   const CLAVE_STORAGE_BOLETIN = 'auradeco_boletin_v1';
@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const ENDPOINT_STOCK = 'api/tienda.php?accion=stock';
   const ENDPOINT_PEDIDOS = 'api/pedidos.php';
 
-  const DATOS_TRANSFERENCIA = {
+  let datosTransferencia = {
     titular: 'Titular AURA DECO (Completar nombre)',
     alias: 'auradeco.velas.mp',
     cvu: '0000003100000000000000',
@@ -17,13 +17,13 @@ document.addEventListener('DOMContentLoaded', () => {
     nota: 'La transferencia se realiza el mismo día del pedido. Envianos el comprobante por WhatsApp para coordinar la entrega.'
   };
 
-  const TARIFAS_ENVIO = {
-    retiro:   { label: 'Retiro en taller / punto de entrega', costo: 0,    aplicaGratis: true },
-    caba:     { label: 'Envío en el día · CABA',              costo: 4500, aplicaGratis: true },
-    zona_1:   { label: 'Envío en el día · Zona 1 (AMBA)',     costo: 6000, aplicaGratis: true },
-    zona_2:   { label: 'Envío en el día · Zona 2 (AMBA)',     costo: 7500, aplicaGratis: true },
-    zona_3:   { label: 'Envío en el día · Zona 3 (AMBA)',     costo: 9500, aplicaGratis: true },
-    interior: { label: 'Resto del país / Correo (a coordinar)', costo: 0,  aplicaGratis: false }
+  let tarifasEnvio = {
+    retiro:   { label: 'Retiro en taller / punto de entrega', costo: 0,    aplica_gratis: true },
+    caba:     { label: 'Envío en el día · CABA',              costo: 4500, aplica_gratis: true },
+    zona_1:   { label: 'Envío en el día · Zona 1 (AMBA)',     costo: 6000, aplica_gratis: true },
+    zona_2:   { label: 'Envío en el día · Zona 2 (AMBA)',     costo: 7500, aplica_gratis: true },
+    zona_3:   { label: 'Envío en el día · Zona 3 (AMBA)',     costo: 9500, aplica_gratis: true },
+    interior: { label: 'Resto del país / Correo (a coordinar)', costo: 0,  aplica_gratis: false }
   };
 
   let bolsa = leerStorage(CLAVE_STORAGE_BOLSA, []);
@@ -458,12 +458,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function calcularEnvio(subtotalProductos) {
     const claveZona = selectMetodoEnvio?.value || 'retiro';
-    const info = TARIFAS_ENVIO[claveZona] || TARIFAS_ENVIO.retiro;
-    const esGratis = info.aplicaGratis && subtotalProductos >= ENVIO_GRATIS_MINIMO;
+    const info = tarifasEnvio[claveZona] || tarifasEnvio.retiro;
+    const aplicaGratis = info.aplica_gratis !== false;
+    const esGratis = aplicaGratis && subtotalProductos >= envioGratisMinimo;
     return {
       claveZona,
       label: info.label,
-      costo: esGratis ? 0 : info.costo,
+      costo: esGratis ? 0 : Number(info.costo || 0),
       esGratis
     };
   }
@@ -554,15 +555,15 @@ document.addEventListener('DOMContentLoaded', () => {
       textoCantidadBolsa.textContent = `${totalUnidades} ${totalUnidades === 1 ? 'producto' : 'productos'}`;
     }
 
-    const porcentaje = Math.min(100, Math.round((subtotalProductos / ENVIO_GRATIS_MINIMO) * 100));
+    const porcentaje = Math.min(100, Math.round((subtotalProductos / envioGratisMinimo) * 100));
     barraProgresoEnvio?.setAttribute('aria-valuenow', String(porcentaje));
     if (rellenoProgresoEnvio) rellenoProgresoEnvio.style.width = `${porcentaje}%`;
 
     if (mensajeEnvioGratis) {
       mensajeEnvioGratis.textContent =
-        subtotalProductos >= ENVIO_GRATIS_MINIMO
+        subtotalProductos >= envioGratisMinimo
           ? 'Tenés envío gratis en CABA y AMBA'
-          : `Te faltan ${formatearMoneda(ENVIO_GRATIS_MINIMO - subtotalProductos)} para tener envío gratis en CABA y AMBA`;
+          : `Te faltan ${formatearMoneda(envioGratisMinimo - subtotalProductos)} para tener envío gratis en CABA y AMBA`;
     }
 
     if (bolsa.length === 0) {
@@ -668,19 +669,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <div class="confirmacion-orden__banco">
         <strong style="font-size: 13px;">Datos para transferencia</strong>
-        <p class="confirmacion-orden__texto">${escaparHtml(DATOS_TRANSFERENCIA.nota)}</p>
+        <p class="confirmacion-orden__texto">${escaparHtml(datosTransferencia.nota)}</p>
         <div class="confirmacion-orden__datos">
-          <span><strong>Titular:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.titular)}</span>
-          <span><strong>Alias:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.alias)}</span>
-          <span><strong>CVU / CBU:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.cvu)}</span>
-          <span><strong>CUIT / CUIL:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.cuit)}</span>
-          <span><strong>Entidad:</strong> ${escaparHtml(DATOS_TRANSFERENCIA.entidad)}</span>
+          <span><strong>Titular:</strong> ${escaparHtml(datosTransferencia.titular)}</span>
+          <span><strong>Alias:</strong> ${escaparHtml(datosTransferencia.alias)}</span>
+          <span><strong>CVU / CBU:</strong> ${escaparHtml(datosTransferencia.cvu)}</span>
+          <span><strong>CUIT / CUIL:</strong> ${escaparHtml(datosTransferencia.cuit)}</span>
+          <span><strong>Entidad:</strong> ${escaparHtml(datosTransferencia.entidad)}</span>
         </div>
       </div>
 
       <div class="confirmacion-orden__acciones">
         <button type="button" class="boton boton--secundario-borde" id="btn-copiar-alias">
-          Copiar Alias (${escaparHtml(DATOS_TRANSFERENCIA.alias)})
+          Copiar Alias (${escaparHtml(datosTransferencia.alias)})
         </button>
         <a href="${escaparHtml(urlWhatsApp)}" target="_blank" rel="noopener noreferrer" class="boton boton--primario">
           Enviar comprobante por WhatsApp
@@ -692,10 +693,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btn-copiar-alias')?.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(DATOS_TRANSFERENCIA.alias);
+        await navigator.clipboard.writeText(datosTransferencia.alias);
         mostrarAviso('Alias copiado al portapapeles');
       } catch {
-        mostrarAviso(`Alias: ${DATOS_TRANSFERENCIA.alias}`);
+        mostrarAviso(`Alias: ${datosTransferencia.alias}`);
       }
     });
   }
@@ -805,6 +806,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!res.ok) return;
       const data = await res.json();
       if (!data.ok) return;
+
+      if (data.envio_gratis_minimo !== undefined && data.envio_gratis_minimo !== null) {
+        envioGratisMinimo = Number(data.envio_gratis_minimo) || 100000;
+      }
+      if (data.tarifas_envio && typeof data.tarifas_envio === 'object') {
+        tarifasEnvio = data.tarifas_envio;
+      }
+      if (data.datos_transferencia && typeof data.datos_transferencia === 'object') {
+        datosTransferencia = { ...datosTransferencia, ...data.datos_transferencia };
+      }
 
       if (data.secciones?.rituales) {
         const secRit = document.getElementById('rituales');

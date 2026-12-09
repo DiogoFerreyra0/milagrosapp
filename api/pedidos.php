@@ -1,19 +1,11 @@
 <?php
+declare(strict_types=1);
 session_start();
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/config_tienda.php';
 
 $metodo = $_SERVER['REQUEST_METHOD'];
-
-const ENVIO_GRATIS_MINIMO = 100000;
-const TARIFAS_ENVIO = [
-    'retiro'   => ['label' => 'Retiro en taller / punto de entrega', 'costo' => 0,     'aplica_gratis' => true],
-    'caba'     => ['label' => 'Envío en el día · CABA',              'costo' => 4500,  'aplica_gratis' => true],
-    'zona_1'   => ['label' => 'Envío en el día · Zona 1 (AMBA)',     'costo' => 6000,  'aplica_gratis' => true],
-    'zona_2'   => ['label' => 'Envío en el día · Zona 2 (AMBA)',     'costo' => 7500,  'aplica_gratis' => true],
-    'zona_3'   => ['label' => 'Envío en el día · Zona 3 (AMBA)',     'costo' => 9500,  'aplica_gratis' => true],
-    'interior' => ['label' => 'Resto del país / Correo (a coordinar)', 'costo' => 0,   'aplica_gratis' => false],
-];
 
 function verificarAdmin(): void {
     if (empty($_SESSION['admin_id'])) {
@@ -24,15 +16,16 @@ function verificarAdmin(): void {
 }
 
 try {
+    // 1. CREAR PEDIDO DESDE EL CHECKOUT (PÚBLICO)
     if ($metodo === 'POST') {
-        $datos = json_decode(file_get_contents('php://input'), true);
-        $nombre = trim($datos['cliente_nombre'] ?? '');
-        $telefono = trim($datos['cliente_telefono'] ?? '');
-        $metodoEnvio = trim($datos['metodo_envio'] ?? 'retiro');
-        $direccionEnvio = trim($datos['direccion_envio'] ?? '');
+        $datos = json_decode(file_get_contents('php://input') ?: '', true);
+        $nombre = trim((string)($datos['cliente_nombre'] ?? ''));
+        $telefono = trim((string)($datos['cliente_telefono'] ?? ''));
+        $metodoEnvio = trim((string)($datos['metodo_envio'] ?? 'retiro'));
+        $direccionEnvio = trim((string)($datos['direccion_envio'] ?? ''));
         $items = $datos['items'] ?? [];
 
-        if ($nombre === '' || $telefono === '' || empty($items)) {
+        if ($nombre === '' || $telefono === '' || !is_array($items) || empty($items)) {
             http_response_code(400);
             echo json_encode(['ok' => false, 'error' => 'Completá tu nombre, teléfono y agregá productos a la bolsa.']);
             exit;
@@ -52,7 +45,7 @@ try {
 
         $pdo->beginTransaction();
 
-        $subtotalProductos = 0;
+        $subtotalProductos = 0.0;
         $itemsValidados = [];
 
         $stmtProd = $pdo->prepare("SELECT id, nombre, precio, stock, activo FROM productos WHERE id = ? FOR UPDATE");
@@ -87,7 +80,7 @@ try {
         }
 
         $configEnvio = TARIFAS_ENVIO[$metodoEnvio];
-        $costoEnvio = ($configEnvio['aplica_gratis'] && $subtotalProductos >= ENVIO_GRATIS_MINIMO)
+        $costoEnvio = (!empty($configEnvio['aplica_gratis']) && $subtotalProductos >= ENVIO_GRATIS_MINIMO)
             ? 0.0
             : (float)$configEnvio['costo'];
 
@@ -131,6 +124,7 @@ try {
         exit;
     }
 
+    // 2. LISTAR PEDIDOS EN PANEL ADMIN
     if ($metodo === 'GET') {
         verificarAdmin();
 
@@ -148,17 +142,19 @@ try {
             $stmtItems->execute([$pedido['id']]);
             $pedido['items'] = $stmtItems->fetchAll(PDO::FETCH_ASSOC);
         }
+        unset($pedido);
 
         echo json_encode(['ok' => true, 'pedidos' => $pedidos]);
         exit;
     }
 
+    // 3. CONFIRMAR PAGO Y DESCONTAR STOCK (PANEL ADMIN)
     if ($metodo === 'PUT') {
         verificarAdmin();
 
-        $datos = json_decode(file_get_contents('php://input'), true);
+        $datos = json_decode(file_get_contents('php://input') ?: '', true);
         $pedidoId = (int)($datos['pedido_id'] ?? 0);
-        $accion = $datos['accion'] ?? '';
+        $accion = (string)($datos['accion'] ?? '');
 
         if ($pedidoId <= 0 || !in_array($accion, ['confirmar_pago', 'cancelar'], true)) {
             http_response_code(400);

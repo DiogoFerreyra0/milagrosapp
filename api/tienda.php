@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/config_tienda.php';
 
 $accion = $_GET['accion'] ?? 'datos';
 
@@ -75,10 +76,13 @@ if ($accion === 'datos') {
     ')->fetchAll();
 
     responderJson([
-        'ok'         => true,
-        'secciones'  => $secciones,
-        'categorias' => $categorias,
-        'productos'  => $productos,
+        'ok'                  => true,
+        'secciones'           => $secciones,
+        'categorias'          => $categorias,
+        'productos'           => $productos,
+        'envio_gratis_minimo' => ENVIO_GRATIS_MINIMO,
+        'tarifas_envio'       => TARIFAS_ENVIO,
+        'datos_transferencia' => DATOS_TRANSFERENCIA,
     ]);
 }
 
